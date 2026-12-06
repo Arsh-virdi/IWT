@@ -1,0 +1,19 @@
+PRACTICAL 20 | FACILITIES PORTAL DEFECT DIAGNOSIS & FIX
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Diagnose and resolve HTML5, CSS3, layout, and broken-link defects via Browser Developer Tools and validate the fixed markup.
+
+[DELIVERABLES IN FOLDER]
+* p20-facilities-fixed.html
+* p20-defect-report.md
+* before-snapshots/p20-before.html
+* assets/campus.jpg
+
+[IMPLEMENTATION NOTES]
+1. Resolves five tracked tickets (P20-01 through P20-05) against before-snapshots/p20-before.html: adds <!DOCTYPE html>, lang="en", UTF-8 charset, viewport meta, and closes the unclosed <h2>Campus Courtyard tag.
+2. Repairs misspelled CSS property backgound: #fafaf8 (missing semicolon) to valid :root tokens (--teal, --slate, --sand, --amber) with box-sizing: border-box and retargets broken links (#faculties-old, lab_missing.html) to #campus and #facilities.
+3. Replaces fixed 920px wrapper and 460px floats (with overflowing 640px image) using .split-grid (repeat(auto-fit, minmax(280px, 1fr))), semantic landmarks, and explicit width="640" height="400" on assets/campus.jpg.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

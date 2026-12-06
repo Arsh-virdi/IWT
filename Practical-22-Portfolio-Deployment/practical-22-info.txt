@@ -1,0 +1,17 @@
+PRACTICAL 22 | STATIC PORTFOLIO DEPLOYMENT ON GITHUB PAGES
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Publish a verified static portfolio website to GitHub Pages by configuring a repository and deploying production files.
+
+[DELIVERABLES IN FOLDER]
+* p22-portfolio/index.html
+* p22-hosting-runbook.md
+
+[IMPLEMENTATION NOTES]
+1. Packages self-contained p22-portfolio/index.html with zero external build dependencies across Profile (#about), Featured Projects (#projects), Technical Skills (#skills), and Open-Source Repository (#repo) sections.
+2. Documents GitHub Pages publishing steps in p22-hosting-runbook.md for repository arshpreet-2610990230-iwt-portfolio on branch main (/ root) and post-deploy DevTools 200 OK verification.
+3. Implements a clipboard copy helper (#copy-cmd-btn) using navigator.clipboard.writeText with fallback feedback inside #copy-status (aria-live="polite") and 44px minimum navigation targets.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

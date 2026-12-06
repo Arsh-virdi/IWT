@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Innovation Expo Gallery | Arshpreet Singh</title>
+  <style>
+    :root {
+      --teal: #0f3d3e;
+      --slate: #1e293b;
+      --sand: #fafaf8;
+      --amber: #d97706;
+      --amber-deep: #b45309;
+      --card: #ffffff;
+      --border: #d6d3cd;
+      --muted: #475569;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--sand);
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
+    a[href],
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-4px) rotate(1.5deg);
+      }
+    }
+
+    @keyframes slideReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .expo-header {
+      background-color: var(--teal);
+      color: var(--sand);
+      border-bottom: 4px solid var(--amber);
+      padding: 1.35rem 1rem;
+    }
+
+    .shell {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .expo-header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+    }
+
+    .expo-header p {
+      margin: 0.25rem 0 0;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    .expo-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .expo-nav a,
+    .motion-toggle {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .expo-nav a {
+      color: var(--sand);
+      border: 1px solid rgba(250, 250, 248, 0.35);
+    }
+
+    .expo-nav a:hover {
+      background-color: rgba(250, 250, 248, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .motion-toggle {
+      border: 1px solid var(--amber);
+      background-color: var(--amber);
+      color: #0f172a;
+    }
+
+    .motion-toggle:hover {
+      transform: scale(1.03);
+    }
+
+    main.shell {
+      padding: 1.75rem 1rem 2.5rem;
+    }
+
+    .gallery-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .gallery-intro h2 {
+      margin: 0;
+      color: var(--teal);
+      font-size: 1.3rem;
+    }
+
+    .expo-badge {
+      display: inline-block;
+      background-color: var(--amber);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      animation: floatBadge 3.4s ease-in-out infinite;
+    }
+
+    .expo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .expo-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(15, 61, 62, 0.08);
+      animation: slideReveal 0.45s ease both;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .expo-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--teal);
+      box-shadow: 0 10px 20px rgba(15, 61, 62, 0.14);
+    }
+
+    .frame-box {
+      position: relative;
+      overflow: hidden;
+      background-color: #e2e8f0;
+    }
+
+    .frame-box img {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .expo-card:hover .frame-box img {
+      transform: scale(1.06) rotate(0.6deg);
+    }
+
+    .frame-tag {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      background-color: var(--teal);
+      color: var(--sand);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .expo-card:hover .frame-tag {
+      transform: rotate(-2deg) scale(1.04);
+      background-color: var(--slate);
+    }
+
+    .card-content {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1 1 auto;
+    }
+
+    .card-content h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--slate);
+    }
+
+    .card-content p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1 1 auto;
+    }
+
+    .inspect-btn {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      margin-top: 0.35rem;
+      border: 1px solid var(--teal);
+      border-radius: 6px;
+      background-color: var(--teal);
+      color: var(--sand);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .inspect-btn:hover {
+      background-color: var(--slate);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .detail-banner {
+      margin-top: 1.5rem;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--amber);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+    }
+
+    .detail-banner h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.08rem;
+      color: var(--teal);
+    }
+
+    .detail-banner p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--slate);
+    }
+
+    body.motion-paused .expo-badge,
+    body.motion-paused .expo-card,
+    body.motion-paused .expo-card:hover,
+    body.motion-paused .frame-box img,
+    body.motion-paused .frame-tag,
+    body.motion-paused .inspect-btn,
+    body.motion-paused .expo-nav a,
+    body.motion-paused .motion-toggle {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .expo-badge,
+      .expo-card,
+      .expo-card:hover,
+      .frame-box img,
+      .frame-tag,
+      .inspect-btn,
+      .expo-nav a,
+      .motion-toggle {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    .expo-footer {
+      background-color: var(--slate);
+      color: var(--sand);
+      padding: 1.15rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-inner a {
+      color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+  <header class="expo-header">
+    <div class="shell header-row">
+      <div>
+        <h1>Innovation Expo Gallery</h1>
+        <p>Interactive showcase of student hardware prototypes and campus exhibits</p>
+      </div>
+      <nav class="expo-nav" aria-label="Gallery controls">
+        <a href="#exhibit-grid">Exhibits</a>
+        <a href="#exhibit-detail">Selected Notes</a>
+        <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause Motion</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="gallery-intro">
+      <h2>Spring Semester Exhibit Frames</h2>
+      <span class="expo-badge">Live Demo Booths</span>
+    </div>
+
+    <section class="expo-grid" id="exhibit-grid" aria-label="Innovation expo photos">
+      <article class="expo-card">
+        <div class="frame-box">
+          <img src="assets/fest.jpg" alt="Students presenting project hardware at the Innovation Expo" width="520" height="340">
+          <span class="frame-tag">Booth A1</span>
+        </div>
+        <div class="card-content">
+          <h3>Tech Fest Demo Hall</h3>
+          <p>First-year CSE teams walking visitors through live telemetry dashboards and sensor prototypes.</p>
+          <button type="button" class="inspect-btn" data-note="Booth A1: Tech Fest Demo Hall in Turing Block hosted live circuit and web dashboard demos for visiting faculty.">Read Exhibit Note</button>
+        </div>
+      </article>
+
+      <article class="expo-card">
+        <div class="frame-box">
+          <img src="assets/campus.jpg" alt="Chitkara University Punjab central courtyard and academic block" width="520" height="340">
+          <span class="frame-tag">Campus Wing</span>
+        </div>
+        <div class="card-content">
+          <h3>Engineering Courtyard</h3>
+          <p>Outdoor staging area outside Newton Block where student robotics clubs test autonomous rovers.</p>
+          <button type="button" class="inspect-btn" data-note="Campus Wing: Engineering Courtyard provides open sunlight calibration space for student line-following rovers.">Read Exhibit Note</button>
+        </div>
+      </article>
+
+      <article class="expo-card">
+        <div class="frame-box">
+          <img src="assets/fest.jpg" alt="Close-up view of student coding exhibit at Chitkara fest" width="520" height="340" style="object-position: right center;">
+          <span class="frame-tag">Booth B4</span>
+        </div>
+        <div class="card-content">
+          <h3>Accessibility Audit Station</h3>
+          <p>Hands-on keyboard navigation check desk testing contrast, focus rings, and screen-reader comfort.</p>
+          <button type="button" class="inspect-btn" data-note="Booth B4: Accessibility Audit Station checks keyboard tab order, color contrast, and reduced-motion comfort for campus web apps.">Read Exhibit Note</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="detail-banner" id="exhibit-detail" aria-live="polite">
+      <h2>Exhibit Details</h2>
+      <p id="detail-output">Select any exhibit button above to read its station summary.</p>
+    </section>
+  </main>
+
+  <footer class="expo-footer">
+    <div class="footer-inner">
+      <span>Arshpreet Singh | Roll No. 2610990230 | B.E. CSE 1st Year</span>
+      <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const motionBtn = document.getElementById("motion-toggle");
+      const output = document.getElementById("detail-output");
+
+      motionBtn.addEventListener("click", function () {
+        const paused = document.body.classList.toggle("motion-paused");
+        motionBtn.setAttribute("aria-pressed", String(paused));
+        motionBtn.textContent = paused ? "Resume Motion" : "Pause Motion";
+      });
+
+      document.querySelectorAll(".inspect-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+          output.textContent = button.dataset.note;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

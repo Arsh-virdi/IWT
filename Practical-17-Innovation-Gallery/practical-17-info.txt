@@ -1,0 +1,18 @@
+PRACTICAL 17 | INNOVATION EXPO GALLERY ANIMATIONS
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Enhance an innovation gallery page using CSS transforms, transitions, and keyframe animations across cards, badges, and buttons.
+
+[DELIVERABLES IN FOLDER]
+* p17-innovation-gallery.html
+* assets/campus.jpg
+* assets/fest.jpg
+
+[IMPLEMENTATION NOTES]
+1. Defines @keyframes floatBadge (translateY and rotate loop on .expo-badge) and @keyframes slideReveal (opacity and translateY entry on .expo-card), paired with hover transitions using translateY(-6px), scale(1.06) rotate(0.6deg) on .frame-box img, and rotate(-2deg) scale(1.04) on .frame-tag.
+2. Implements a #motion-toggle button (aria-pressed) that toggles body.motion-paused, plus a @media (prefers-reduced-motion: reduce) rule disabling animations, transitions, and transforms.
+3. Loads local assets/fest.jpg and assets/campus.jpg (520x340) inside a responsive .expo-grid (repeat(auto-fit, minmax(260px, 1fr))) and updates #detail-output (aria-live="polite") when .inspect-btn buttons are clicked.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

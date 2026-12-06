@@ -1,0 +1,20 @@
+PRACTICAL 14 | DEVELOPER GEAR FLEXBOX CATALOGUE
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Develop a responsive developer gear catalogue using CSS Flexbox properties for alignment, spacing, direction, wrapping, and sizing.
+
+[DELIVERABLES IN FOLDER]
+* p14-developer-gear.html
+* assets/headphones.jpg
+* assets/keyboard.jpg
+* assets/mouse.jpg
+* assets/usb_hub.jpg
+
+[IMPLEMENTATION NOTES]
+1. Uses CSS custom properties (--teal, --slate, --sand, --amber) and Flexbox on .gear-flex-grid (display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: stretch; gap: 1.25rem) with .gear-card set to flex: 1 1 200px and flex-direction: column.
+2. Implements category filtering via .filter-btn[aria-pressed] toggling hidden on .gear-card elements (all, input, audio) and kit selection tracking in #kit-counter (aria-live="polite").
+3. Displays four local hardware photos (keyboard.jpg, mouse.jpg, headphones.jpg, usb_hub.jpg) at 400x260 with 44px minimum button/link hit targets and :focus-visible outlines.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chitkara Campus Media Gallery</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fafaf8;
+      color: #1e293b;
+    }
+
+    .fixed-shell {
+      width: 960px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 16px;
+    }
+
+    .media-card {
+      border: 1px solid #cbd5e1;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+  </style>
+  <style>
+    .top-banner {
+      background-color: #0f3d3e;
+      color: #ffffff;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .thumb-row img {
+      float: left;
+      width: 420px;
+      margin-right: 12px;
+    }
+
+    .media-card video,
+    .media-card audio {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="fixed-shell">
+    <div class="top-banner">
+      <h1>Chitkara Campus Media Archive</h1>
+      <p>Arshpreet Singh | Campus photography, festival recordings, and campus highlights.</p>
+    </div>
+
+    <div class="media-card">
+      <h2>Fest Highlights &amp; Campus Photos</h2>
+      <div class="thumb-row">
+        <img src="assets/fest.jpg" alt="Tech fest crowd">
+        <img src="assets/campus.jpg" alt="Campus building">
+      </div>
+      <p>Highlights from the annual robotics carnival and the central academic courtyard at the Rajpura campus.</p>
+    </div>
+
+    <div class="media-card">
+      <h2>Video &amp; Audio Clips</h2>
+      <video controls preload="auto">
+        <source src="assets/fest_clip.mp4" type="video/mp4">
+      </video>
+      <audio controls preload="auto">
+        <source src="assets/campus_tour.wav" type="audio/wav">
+      </audio>
+    </div>
+  </div>
+</body>
+</html>

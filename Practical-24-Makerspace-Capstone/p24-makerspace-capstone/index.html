@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitkara Makerspace &amp; Project Hub | Arshpreet Singh</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0f3d3e;
+      --slate: #1e293b;
+      --sand: #fafaf8;
+      --amber: #d97706;
+      --amber-deep: #b45309;
+    }
+
+    body {
+      background-color: var(--sand);
+      color: var(--slate);
+    }
+
+    a[href],
+    button,
+    select {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber) !important;
+      outline-offset: 2px;
+    }
+
+    .maker-navbar {
+      background-color: var(--teal);
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .maker-hero {
+      background-color: var(--slate);
+      color: var(--sand);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 3px solid var(--amber);
+      object-fit: cover;
+    }
+
+    .station-card {
+      border-top: 4px solid var(--teal);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .station-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(15, 61, 62, 0.12) !important;
+    }
+
+    .station-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .badge-teal {
+      background-color: var(--teal);
+      color: var(--sand);
+    }
+
+    .badge-amber {
+      background-color: var(--amber);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .btn-maker {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: var(--sand);
+      min-height: 44px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-maker:hover,
+    .btn-maker:focus-visible {
+      background-color: #155254;
+      border-color: #155254;
+      color: var(--sand);
+      transform: translateY(-1px);
+    }
+
+    .table-head-teal th {
+      background-color: var(--teal);
+      color: var(--sand);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .station-card,
+      .station-card:hover,
+      .btn-maker,
+      .btn-maker:hover {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark maker-navbar" aria-label="Makerspace navigation">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#hero-section">Chitkara Makerspace &amp; Project Hub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#makerNav" aria-controls="makerNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="makerNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#hero-section">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#benches">Workbenches</a></li>
+            <li class="nav-item"><a class="nav-link" href="#schedule">Workshop Table</a></li>
+            <li class="nav-item"><a class="nav-link" href="#booking">Book Slot</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="maker-hero py-5" id="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+          <span class="badge badge-amber px-3 py-2 mb-3">Newton Block Ground Floor | Chitkara University</span>
+          <h1 class="display-6 fw-bold mb-3">Chitkara Makerspace &amp; Project Hub</h1>
+          <p class="lead text-light opacity-75 mb-4">Shared prototyping facility for B.E. CSE students to assemble hardware rigs, run local web servers, and reserve mentored workshop slots.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#booking" class="btn btn-warning fw-semibold px-4 py-2 text-dark">Book Workshop Bench</a>
+            <a href="#schedule" class="btn btn-outline-light fw-semibold px-4 py-2">View Weekly Schedule</a>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5 hero-frame">
+          <img src="assets/fest.jpg" alt="Students building and testing prototypes at Chitkara tech fest" width="640" height="400" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container py-5">
+    <section id="benches" class="mb-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+        <div>
+          <h2 class="h4 fw-bold mb-1" style="color: var(--teal);">Available Makerspace Stations</h2>
+          <p class="text-secondary mb-0">Equipment bays open to first-year and senior engineering teams.</p>
+        </div>
+        <span class="badge badge-teal px-3 py-2">3 Active Bays</span>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100 shadow-sm station-card">
+            <img src="assets/campus.jpg" class="card-img-top" alt="Academic campus building housing the web and Linux lab" width="520" height="320" loading="lazy">
+            <div class="card-body d-flex flex-column">
+              <span class="badge badge-teal align-self-start mb-2">Bay 01</span>
+              <h3 class="h5 card-title">Web &amp; Local Server Rack</h3>
+              <p class="card-text small text-secondary flex-grow-1">Linux workstations preloaded with Git, Python runtime tools, and local preview servers.</p>
+              <a href="#booking" class="btn btn-maker btn-sm align-self-start mt-2">Reserve Bay 01</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100 shadow-sm station-card">
+            <img src="assets/fest.jpg" class="card-img-top" alt="Embedded hardware bench during student expo" width="520" height="320" loading="lazy">
+            <div class="card-body d-flex flex-column">
+              <span class="badge badge-amber align-self-start mb-2">Bay 02</span>
+              <h3 class="h5 card-title">Soldering &amp; Sensor Bench</h3>
+              <p class="card-text small text-secondary flex-grow-1">Temperature-controlled irons, breadboards, multimeters, and ESP32 development boards.</p>
+              <a href="#booking" class="btn btn-maker btn-sm align-self-start mt-2">Reserve Bay 02</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100 shadow-sm station-card">
+            <img src="assets/campus.jpg" class="card-img-top" alt="Courtyard testing zone adjacent to the makerspace" width="520" height="320" loading="lazy" style="object-position: left center;">
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-dark align-self-start mb-2">Bay 03</span>
+              <h3 class="h5 card-title">3D Print &amp; Enclosure Desk</h3>
+              <p class="card-text small text-secondary flex-grow-1">FDM printers for custom sensor mounts, cable clips, and project casing iterations.</p>
+              <a href="#booking" class="btn btn-maker btn-sm align-self-start mt-2">Reserve Bay 03</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="mb-5">
+      <h2 class="h4 fw-bold mb-3" style="color: var(--teal);">Weekly Workshop Timetable</h2>
+      <div class="table-responsive bg-white rounded-3 shadow-sm border">
+        <table class="table table-hover align-middle mb-0" id="workshop-table">
+          <thead class="table-head-teal">
+            <tr>
+              <th scope="col">Session</th>
+              <th scope="col">Station</th>
+              <th scope="col">Day &amp; Time</th>
+              <th scope="col">Seat Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Local Server &amp; Telemetry Setup Clinic</td>
+              <td>Bay 01</td>
+              <td>Tuesday, 02:30 PM</td>
+              <td><span class="badge badge-teal">Open</span></td>
+            </tr>
+            <tr>
+              <td>Microcontroller Wiring &amp; Soldering Clinic</td>
+              <td>Bay 02</td>
+              <td>Thursday, 03:30 PM</td>
+              <td><span class="badge badge-amber">4 Seats Left</span></td>
+            </tr>
+            <tr>
+              <td>CAD &amp; 3D Printing Workshop</td>
+              <td>Bay 03</td>
+              <td>Saturday, 10:30 AM</td>
+              <td><span class="badge badge-teal">Open</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="booking" class="bg-white p-4 rounded-3 shadow-sm border">
+      <h2 class="h4 fw-bold mb-1" style="color: var(--teal);">Book a Workshop Slot</h2>
+      <p class="text-secondary small mb-4">Submit your student details to confirm a bench reservation for this week.</p>
+
+      <div id="booking-feedback" class="alert d-none" role="alert"></div>
+
+      <form id="booking-form" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="bookerName" class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="bookerName" value="Arshpreet Singh" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="bookerRoll" class="form-label fw-semibold">Roll Number</label>
+            <input type="text" class="form-control" id="bookerRoll" value="2610990230" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="bookerEmail" class="form-label fw-semibold">University Email</label>
+            <input type="email" class="form-control" id="bookerEmail" value="arshpreet0230.becse26@chitkara.edu.in" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="workshopChoice" class="form-label fw-semibold">Workshop Session</label>
+            <select class="form-select" id="workshopChoice" required>
+              <option value="Local Server & Telemetry Setup Clinic (Bay 01)">Local Server &amp; Telemetry Setup Clinic (Bay 01)</option>
+              <option value="Microcontroller Wiring & Soldering Clinic (Bay 02)">Microcontroller Wiring &amp; Soldering Clinic (Bay 02)</option>
+              <option value="CAD & 3D Printing Workshop (Bay 03)">CAD &amp; 3D Printing Workshop (Bay 03)</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="projectGoal" class="form-label fw-semibold">Project Purpose</label>
+            <input type="text" class="form-control" id="projectGoal" placeholder="e.g., Printing an ESP32 sensor case and testing local telemetry" required>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-maker fw-semibold px-4">Confirm Bench Booking</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="py-3 text-white" style="background-color: var(--slate);">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small">
+      <span>Chitkara Makerspace &amp; Project Hub | Arshpreet Singh (2610990230), B.E. CSE 1st Year</span>
+      <a href="mailto:arshpreet0230.becse26@chitkara.edu.in" class="text-warning">arshpreet0230.becse26@chitkara.edu.in</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("booking-form");
+      const feedback = document.getElementById("booking-feedback");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("bookerName").value.trim();
+        const roll = document.getElementById("bookerRoll").value.trim();
+        const email = document.getElementById("bookerEmail").value.trim();
+        const session = document.getElementById("workshopChoice").value;
+        const goal = document.getElementById("projectGoal").value.trim();
+
+        if (!name || !roll || !email.includes("@") || !goal) {
+          feedback.className = "alert alert-danger";
+          feedback.textContent = "Please fill in your name, roll number, valid university email, and project purpose.";
+          return;
+        }
+
+        feedback.className = "alert alert-success";
+        feedback.textContent = "Booking confirmed for " + name + " (" + roll + ") in " + session + ". Confirmation queued for " + email + ".";
+        document.getElementById("projectGoal").value = "";
+      });
+    })();
+  </script>
+</body>
+</html>

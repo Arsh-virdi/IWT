@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitkara CSE Workshop Portal (2026-2027) | Arshpreet Singh</title>
+  <style>
+    :root {
+      --teal: #0f3d3e;
+      --slate: #1e293b;
+      --sand: #fafaf8;
+      --amber: #d97706;
+      --amber-deep: #b45309;
+      --surface: #ffffff;
+      --border: #d6d3cd;
+      --muted: #475569;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--sand);
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    a[href] {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .portal-header {
+      background-color: var(--teal);
+      color: var(--sand);
+      border-bottom: 4px solid var(--amber);
+      padding: 1.35rem 1rem;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .portal-header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .portal-header p {
+      margin: 0.25rem 0 0;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .portal-nav a {
+      color: var(--sand);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid rgba(250, 250, 248, 0.4);
+      border-radius: 6px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .portal-nav a:hover {
+      background-color: rgba(250, 250, 248, 0.16);
+      border-color: var(--amber);
+    }
+
+    main.wrap {
+      padding: 1.75rem 1rem 2.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 6px rgba(15, 61, 62, 0.06);
+    }
+
+    .panel h2 {
+      margin: 0 0 0.75rem;
+      color: var(--teal);
+      font-size: 1.25rem;
+    }
+
+    .workshop-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .workshop-list li + li {
+      margin-top: 0.55rem;
+    }
+
+    .session-badge {
+      display: inline-block;
+      background-color: var(--amber);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .maintenance-log {
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .portal-footer {
+      background-color: var(--slate);
+      color: var(--sand);
+      padding: 1.2rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-inner a {
+      color: #fbbf24;
+    }
+
+    @media (max-width: 640px) {
+      .header-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .portal-nav {
+        width: 100%;
+      }
+
+      .portal-nav a {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-header">
+    <div class="wrap header-row">
+      <div>
+        <h1>Chitkara CSE Workshop Portal</h1>
+        <p>Academic Session 2026-2027 | Rajpura Campus</p>
+      </div>
+      <nav class="portal-nav" aria-label="Workshop portal navigation">
+        <a href="#workshops">Workshops</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="workshops" aria-labelledby="workshops-heading">
+      <span class="session-badge">2026-2027 Schedule</span>
+      <h2 id="workshops-heading">Updated Semester Workshop Calendar</h2>
+      <ul class="workshop-list">
+        <li>Git Branching &amp; Release Clinic: August 2026</li>
+        <li>Interactive Campus Forms &amp; Data Handling Clinic: September 2026</li>
+        <li>Mobile-First Interface &amp; Usability Workshop: October 2026</li>
+        <li>Open-Source Project Hosting &amp; Portfolio Launch: January 2027</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Coordinator Desk &amp; Participation Info</h2>
+      <p>Student Coordinator: Arshpreet Singh (Roll No. 2610990230), B.E. CSE (1st Year), Chitkara University, Punjab.</p>
+      <p>Direct Email: <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a></p>
+      <ul class="maintenance-log">
+        <li>All 2026-2027 workshops are open to first-year and senior B.E. CSE students with no registration fee.</li>
+        <li>Sessions run on alternate Saturdays from 10:30 AM to 12:30 PM in Turing Block Lab TB-204.</li>
+        <li>Keyboard-friendly navigation, clear screen contrast, and downloadable session notes are provided for every workshop.</li>
+        <li>For group seating or accessibility accommodations, please email the student coordinator at least 48 hours in advance.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <span>Chitkara CSE Workshop Portal | Session 2026-2027 | Arshpreet Singh (2610990230)</span>
+      <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a>
+    </div>
+  </footer>
+</body>
+</html>

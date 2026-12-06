@@ -1,0 +1,16 @@
+PRACTICAL 16 | OPEN-SOURCE SPRINT MILESTONE TRACKER
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Create an interactive sprint milestone tracker utilizing CSS pseudo-classes and pseudo-elements (::before and ::after) for generated badges and markers.
+
+[DELIVERABLES IN FOLDER]
+* p16-sprint-milestones.html
+
+[IMPLEMENTATION NOTES]
+1. Uses CSS counter-reset: sprint-step on .milestone-list and counter-increment: sprint-step on .milestone-item to render numbered step prefixes ("0" counter(sprint-step)) via .milestone-label::before.
+2. Generates status badges with .milestone-text::after (" [Pending]") and updates checked rows via .milestone-check:checked + .milestone-text (line-through) and ::after (" [Done]"), alongside :first-child, :nth-child(even), :hover, :focus-visible, and li::marker pseudo-styles.
+3. Includes six checklist items inside an 860px .wrap container and a #clear-checks JavaScript reset handler for clearing all .milestone-check boxes.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

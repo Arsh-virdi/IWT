@@ -1,0 +1,18 @@
+PRACTICAL 13 | DEVELOPER DESK ESSENTIALS BOX MODEL
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Create a developer product card layout demonstrating margins, padding, borders, backgrounds, explicit dimensions, and CSS box-sizing.
+
+[DELIVERABLES IN FOLDER]
+* p13-desk-essentials.html
+* assets/headphones.jpg
+* assets/keyboard.jpg
+
+[IMPLEMENTATION NOTES]
+1. Configures .product-card with explicit width: 440px, padding: 20px, border: 2px solid #0f3d3e, border-radius: 10px, and box-sizing: border-box inside a flex-wrap .product-row.
+2. Compares .sample-border-box (box-sizing: border-box; width: 100%) against .sample-content-box (box-sizing: content-box; width: calc(100% - 34px)) inside the warranty and pickup section.
+3. Loads local assets/keyboard.jpg and assets/headphones.jpg (600x400, object-fit: cover) and tracks kit toggles in #kitStatus (aria-live="polite") with responsive breakpoints at 940px and 680px.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

@@ -1,0 +1,23 @@
+PRACTICAL 21 | CAMPUS CARNIVAL RESPONSIVE & MEDIA OPTIMIZATION
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Evaluate a responsive college event page across viewports and browsers while optimizing CSS delivery, images, and media preloading.
+
+[DELIVERABLES IN FOLDER]
+* p21-carnival-optimized.html
+* p21-carnival.css
+* p21-perf-benchmark.md
+* before-snapshots/p21-before.html
+* assets/campus.jpg
+* assets/campus_tour.wav
+* assets/fest.jpg
+* assets/fest_clip.mp4
+
+[IMPLEMENTATION NOTES]
+1. Extracts duplicate inline <style> blocks from before-snapshots/p21-before.html into cacheable external p21-carnival.css and adds viewport metadata plus box-sizing: border-box.
+2. Replaces fixed 960px .fixed-shell and 420px floated thumbnails with fluid .shell (max-width: 1060px) and .media-grid (repeat(auto-fit, minmax(240px, 1fr))) verified at 360px, 768px, and 1280px.
+3. Prevents layout shift and eager bandwidth use by setting width="640" height="400" with fetchpriority="high" on assets/fest.jpg, loading="lazy" on assets/campus.jpg, and preload="metadata" on assets/fest_clip.mp4 and assets/campus_tour.wav.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

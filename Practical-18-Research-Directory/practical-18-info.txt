@@ -1,0 +1,16 @@
+PRACTICAL 18 | RESEARCH LABS BOOTSTRAP GRID DIRECTORY
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Construct a responsive research directory layout using the Bootstrap 5 grid system and utility classes.
+
+[DELIVERABLES IN FOLDER]
+* p18-research-directory.html
+
+[IMPLEMENTATION NOTES]
+1. Imports Bootstrap 5.3.3 CSS via CDN and lays out six engineering lab <article> cards inside .container > .row.g-4 using col-12 col-md-6 col-lg-4 column breakpoints.
+2. Applies Bootstrap spacing, flexbox, shadow, and border utilities (d-flex, flex-wrap, justify-content-between, flex-grow-1, p-4, rounded-3, shadow-sm, h-100) alongside custom CSS variables (--teal: #0f3d3e, --slate: #1e293b, --sand: #fafaf8, --amber: #d97706).
+3. Includes semantic <header class="directory-header">, <nav aria-label="Directory sections">, <main>, #booking-hours section, and <footer> with :focus-visible outline rules.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

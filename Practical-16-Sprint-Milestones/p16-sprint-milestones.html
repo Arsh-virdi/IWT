@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Source Sprint Milestones | Arshpreet Singh</title>
+  <style>
+    :root {
+      --teal: #0f3d3e;
+      --slate: #1e293b;
+      --sand: #fafaf8;
+      --amber: #d97706;
+      --amber-deep: #b45309;
+      --card: #ffffff;
+      --line: #d6d3cd;
+      --muted: #475569;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--sand);
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
+    a[href],
+    button,
+    label,
+    input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .sprint-header {
+      background-color: var(--teal);
+      color: var(--sand);
+      padding: 1.5rem 1rem;
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .sprint-header h1 {
+      margin: 0;
+      font-size: 1.7rem;
+    }
+
+    .sprint-header p {
+      margin: 0.3rem 0 0;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .sprint-nav {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .sprint-nav a {
+      color: var(--sand);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid rgba(250, 250, 248, 0.35);
+      border-radius: 6px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sprint-nav a:hover {
+      background-color: rgba(250, 250, 248, 0.14);
+      border-color: var(--amber);
+    }
+
+    main.wrap {
+      padding: 1.75rem 1rem 2.5rem;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .summary-strip h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--teal);
+    }
+
+    .reset-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--teal);
+      background-color: var(--card);
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .reset-btn:hover {
+      background-color: var(--teal);
+      color: var(--sand);
+    }
+
+    /* CSS counter and pseudo-class/pseudo-element powered checklist */
+    .milestone-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: sprint-step;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .milestone-item {
+      counter-increment: sprint-step;
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .milestone-item:nth-child(even) {
+      background-color: #f4f6f5;
+    }
+
+    .milestone-item:first-child {
+      border-left: 5px solid var(--amber);
+    }
+
+    .milestone-item:hover {
+      border-color: var(--teal);
+    }
+
+    .milestone-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1.1rem;
+      min-height: 54px;
+      position: relative;
+    }
+
+    .milestone-label::before {
+      content: "0" counter(sprint-step);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--teal);
+      background-color: #e2ecec;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      min-width: 2.1rem;
+      text-align: center;
+    }
+
+    .milestone-item:first-child .milestone-label::before {
+      background-color: var(--amber);
+      color: #0f172a;
+    }
+
+    .milestone-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .milestone-check:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .milestone-text {
+      flex: 1 1 220px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .milestone-text::after {
+      content: " [Pending]";
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--amber-deep);
+      margin-left: 0.4rem;
+    }
+
+    .milestone-check:checked + .milestone-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .milestone-check:checked + .milestone-text::after {
+      content: " [Done]";
+      color: var(--teal);
+    }
+
+    .legend-card {
+      margin-top: 1.5rem;
+      background-color: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .legend-card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: var(--teal);
+    }
+
+    .legend-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .legend-card li::marker {
+      color: var(--amber-deep);
+    }
+
+    .sprint-footer {
+      background-color: var(--slate);
+      color: var(--sand);
+      padding: 1.1rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .footer-flex a {
+      color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+  <header class="sprint-header">
+    <div class="wrap">
+      <h1>Open-Source Sprint Milestones</h1>
+      <p>Weekly repository release tracker for student open-source contributors</p>
+      <nav class="sprint-nav" aria-label="Checklist sections">
+        <a href="#checklist-section">Milestones</a>
+        <a href="#selector-guide">Release Guidelines</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="checklist-section" aria-labelledby="list-title">
+      <div class="summary-strip">
+        <h2 id="list-title">Release Sprint Checklist</h2>
+        <button type="button" class="reset-btn" id="clear-checks">Reset All Checks</button>
+      </div>
+
+      <ol class="milestone-list">
+        <li class="milestone-item">
+          <label class="milestone-label">
+            <input type="checkbox" class="milestone-check" checked>
+            <span class="milestone-text">Fork upstream repo and verify local test runner</span>
+          </label>
+        </li>
+        <li class="milestone-item">
+          <label class="milestone-label">
+            <input type="checkbox" class="milestone-check" checked>
+            <span class="milestone-text">Reproduce open issue #142 with minimal test case</span>
+          </label>
+        </li>
+        <li class="milestone-item">
+          <label class="milestone-label">
+            <input type="checkbox" class="milestone-check">
+            <span class="milestone-text">Write fix commit and run unit test suite</span>
+          </label>
+        </li>
+        <li class="milestone-item">
+          <label class="milestone-label">
+            <input type="checkbox" class="milestone-check">
+            <span class="milestone-text">Update changelog notes and link issue reference</span>
+          </label>
+        </li>
+        <li class="milestone-item">
+          <label class="milestone-label">
+            <input type="checkbox" class="milestone-check">
+            <span class="milestone-text">Submit pull request and address maintainer review</span>
+          </label>
+        </li>
+        <li class="milestone-item">
+          <label class="milestone-label">
+            <input type="checkbox" class="milestone-check">
+            <span class="milestone-text">Tag release candidate after CI build passes</span>
+          </label>
+        </li>
+      </ol>
+    </section>
+
+    <section class="legend-card" id="selector-guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Sprint Release Guidelines</h2>
+      <ul>
+        <li>Confirm all automated unit tests pass locally before opening a pull request against the main branch.</li>
+        <li>Reference the matching issue number in both commit messages and the changelog entry.</li>
+        <li>Keep each pull request focused on a single bug fix or feature so peer reviewers can verify changes quickly.</li>
+        <li>Tag the release candidate only after continuous integration checks complete with zero warnings.</li>
+        <li>Use the reset control above at the start of each weekly sprint cycle to clear completed items.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="sprint-footer">
+    <div class="footer-flex">
+      <span>Arshpreet Singh | Roll No. 2610990230 | Chitkara University, Punjab</span>
+      <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("clear-checks").addEventListener("click", function () {
+      document.querySelectorAll(".milestone-check").forEach(function (box) {
+        box.checked = false;
+      });
+    });
+  </script>
+</body>
+</html>

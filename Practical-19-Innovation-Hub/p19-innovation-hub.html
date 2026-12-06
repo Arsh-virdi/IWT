@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Innovation Hub | Chitkara University</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0f3d3e;
+      --slate: #1e293b;
+      --sand: #fafaf8;
+      --amber: #d97706;
+    }
+
+    body {
+      background-color: var(--sand);
+      color: var(--slate);
+    }
+
+    a[href],
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber) !important;
+      outline-offset: 2px;
+    }
+
+    .hub-navbar {
+      background-color: var(--teal);
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .hub-hero {
+      background-color: var(--slate);
+      color: var(--sand);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: var(--sand);
+      min-height: 44px;
+    }
+
+    .btn-teal:hover,
+    .btn-teal:focus-visible {
+      background-color: #145254;
+      border-color: #145254;
+      color: var(--sand);
+    }
+
+    .badge-amber {
+      background-color: var(--amber);
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .badge-teal {
+      background-color: var(--teal);
+      color: var(--sand);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark hub-navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#overview">Student Innovation Hub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hubNavMenu" aria-controls="hubNavMenu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="hubNavMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#overview">Overview</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#tracks">Tracks</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Active Proposals</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#submit-idea">Submit Idea</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hub-hero py-5" id="overview">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-8">
+          <span class="badge badge-amber mb-2 px-3 py-2">Chitkara University, Punjab</span>
+          <h1 class="display-6 fw-bold mb-3">Student Innovation Hub</h1>
+          <p class="lead text-light opacity-75 mb-4">Campus portal for first-year and senior B.E. CSE teams to register software prototypes, join lab tracks, and request faculty mentorship.</p>
+          <a href="#submit-idea" class="btn btn-warning fw-semibold px-4 py-2 text-dark">Register Project Idea</a>
+        </div>
+        <div class="col-12 col-lg-4">
+          <div class="bg-white text-dark p-4 rounded-3 shadow-sm">
+            <h2 class="h6 fw-bold text-uppercase mb-2" style="color: var(--teal);">Current Cycle</h2>
+            <p class="mb-2 small">Spring 2026 review panels meet every Thursday at Turing Block Seminar Hall.</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <span class="badge badge-teal">Open Submissions</span>
+              <span class="badge bg-secondary">Team Size: 1 to 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container py-5">
+    <section id="tracks" class="mb-5">
+      <h2 class="h4 fw-bold mb-3" style="color: var(--teal);">Incubation Tracks</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+              <span class="badge badge-teal mb-2">Web &amp; Civic Tech</span>
+              <h3 class="h5 card-title">Campus Utilities</h3>
+              <p class="card-text small text-secondary">Timetable helpers, shuttle monitors, and accessible student portals built on open web standards.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+              <span class="badge badge-amber mb-2">Hardware &amp; IoT</span>
+              <h3 class="h5 card-title">Smart Lab Sensors</h3>
+              <p class="card-text small text-secondary">Power monitoring boards, classroom air-quality loggers, and RFID bench check-in tools.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+              <span class="badge bg-dark mb-2">Developer Tools</span>
+              <h3 class="h5 card-title">Learning Sandboxes</h3>
+              <p class="card-text small text-secondary">Interactive algorithm steppers, local code linters, and starter templates for first-year batches.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 fw-bold mb-0" style="color: var(--teal);">Submitted Student Proposals</h2>
+        <span class="badge bg-secondary" id="proposal-count">3 Listed</span>
+      </div>
+      <div class="row g-3" id="proposal-list">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge badge-teal">Web &amp; Civic Tech</span>
+                <span class="small text-secondary">Batch 2026</span>
+              </div>
+              <h3 class="h5 card-title">Hostel Laundry Queue Monitor</h3>
+              <p class="card-text small text-secondary">Lightweight status board showing free washer slots using local Wi-Fi current sensors.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge badge-amber">Hardware &amp; IoT</span>
+                <span class="small text-secondary">Batch 2026</span>
+              </div>
+              <h3 class="h5 card-title">Lab Equipment Issue Tracker</h3>
+              <p class="card-text small text-secondary">Barcode check-out log for multimeters and microcontroller kits in Newton Block.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge bg-dark">Developer Tools</span>
+                <span class="small text-secondary">Batch 2026</span>
+              </div>
+              <h3 class="h5 card-title">Campus Link &amp; Accessibility Checker</h3>
+              <p class="card-text small text-secondary">Command-line utility that scans student project sites for missing image captions, broken links, and keyboard focus issues.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="submit-idea" class="bg-white p-4 rounded-3 shadow-sm border">
+      <h2 class="h4 fw-bold mb-1" style="color: var(--teal);">Submit a Project Idea</h2>
+      <p class="text-secondary small mb-4">Add your proposal directly to the session preview list below.</p>
+
+      <div id="form-feedback" class="alert d-none" role="alert"></div>
+
+      <form id="idea-form" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="studentName" class="form-label fw-semibold">Student Name</label>
+            <input type="text" class="form-control" id="studentName" value="Arshpreet Singh" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="studentEmail" class="form-label fw-semibold">Chitkara Email</label>
+            <input type="email" class="form-control" id="studentEmail" value="arshpreet0230.becse26@chitkara.edu.in" required>
+          </div>
+          <div class="col-12 col-md-8">
+            <label for="ideaTitle" class="form-label fw-semibold">Project Title</label>
+            <input type="text" class="form-control" id="ideaTitle" placeholder="e.g., Library Seat Availability Board" required>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="ideaTrack" class="form-label fw-semibold">Track</label>
+            <select class="form-select" id="ideaTrack" required>
+              <option value="Web & Civic Tech">Web &amp; Civic Tech</option>
+              <option value="Hardware & IoT">Hardware &amp; IoT</option>
+              <option value="Developer Tools">Developer Tools</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="ideaSummary" class="form-label fw-semibold">Problem &amp; Prototype Summary</label>
+            <textarea class="form-control" id="ideaSummary" rows="3" placeholder="Describe what the tool builds and who uses it on campus." required></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-teal fw-semibold px-4">Add Proposal to Board</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="py-3 text-white" style="background-color: var(--slate);">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small">
+      <span>Arshpreet Singh | Roll No. 2610990230 | B.E. CSE 1st Year</span>
+      <a href="mailto:arshpreet0230.becse26@chitkara.edu.in" class="text-warning">arshpreet0230.becse26@chitkara.edu.in</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("idea-form");
+      const feedback = document.getElementById("form-feedback");
+      const list = document.getElementById("proposal-list");
+      const countBadge = document.getElementById("proposal-count");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("studentName").value.trim();
+        const email = document.getElementById("studentEmail").value.trim();
+        const title = document.getElementById("ideaTitle").value.trim();
+        const track = document.getElementById("ideaTrack").value;
+        const summary = document.getElementById("ideaSummary").value.trim();
+
+        if (!name || !email.includes("@") || !title || !summary) {
+          feedback.className = "alert alert-danger";
+          feedback.textContent = "Please complete name, valid Chitkara email, project title, and summary.";
+          return;
+        }
+
+        const col = document.createElement("div");
+        col.className = "col-12 col-md-6 col-lg-4";
+
+        const badgeClass = track === "Hardware & IoT" ? "badge-amber" : track === "Developer Tools" ? "bg-dark" : "badge-teal";
+        const card = document.createElement("div");
+        card.className = "card h-100 shadow-sm border-warning";
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const topRow = document.createElement("div");
+        topRow.className = "d-flex justify-content-between align-items-start mb-2";
+
+        const trackBadge = document.createElement("span");
+        trackBadge.className = "badge " + badgeClass;
+        trackBadge.textContent = track;
+
+        const authorTag = document.createElement("span");
+        authorTag.className = "small text-secondary";
+        authorTag.textContent = name;
+
+        topRow.append(trackBadge, authorTag);
+
+        const heading = document.createElement("h3");
+        heading.className = "h5 card-title";
+        heading.textContent = title;
+
+        const desc = document.createElement("p");
+        desc.className = "card-text small text-secondary";
+        desc.textContent = summary;
+
+        body.append(topRow, heading, desc);
+        card.appendChild(body);
+        col.appendChild(card);
+        list.prepend(col);
+
+        const total = list.children.length;
+        countBadge.textContent = total + " Listed";
+
+        feedback.className = "alert alert-success";
+        feedback.textContent = "Proposal '" + title + "' added to the Active Proposals board.";
+        document.getElementById("ideaTitle").value = "";
+        document.getElementById("ideaSummary").value = "";
+      });
+    })();
+  </script>
+</body>
+</html>

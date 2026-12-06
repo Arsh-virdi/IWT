@@ -1,0 +1,18 @@
+PRACTICAL 23 | WORKSHOP PORTAL POST-LAUNCH MAINTENANCE
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Maintain a live webpage by refreshing outdated content, repairing broken links, validating HTML/CSS, and verifying accessibility and responsiveness.
+
+[DELIVERABLES IN FOLDER]
+* p23-maintained-club/index.html
+* p23-change-record.md
+* before-snapshots/p23-before.html
+
+[IMPLEMENTATION NOTES]
+1. Resolves tickets P23-01 to P23-04 against before-snapshots/p23-before.html: updates the stale 2025 calendar to Academic Session 2026-2027 (August 2026 to January 2027) and adds a footer landmark.
+2. Retargets broken navigation fragments (#events-old, #contact-old) to #workshops and #contact, converts plain-text email to clickable mailto: links, and closes the unclosed <li> tag.
+3. Upgrades WCAG contrast on .portal-nav a (#fafaf8 on #0f3d3e, min-height: 44px), adds :focus-visible amber outlines, and replaces fixed 880px main width with .wrap (max-width: 960px) and @media (max-width: 640px) stacking.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

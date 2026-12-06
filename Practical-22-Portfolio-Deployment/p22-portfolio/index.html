@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arshpreet Singh | Software &amp; Hardware Portfolio</title>
+  <style>
+    :root {
+      --teal: #0f3d3e;
+      --slate: #1e293b;
+      --sand: #fafaf8;
+      --amber: #d97706;
+      --amber-deep: #b45309;
+      --surface: #ffffff;
+      --border: #d6d3cd;
+      --muted: #475569;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--sand);
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    a[href],
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .top-header {
+      background-color: var(--teal);
+      color: var(--sand);
+      border-bottom: 4px solid var(--amber);
+      padding: 1.5rem 1rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .identity h1 {
+      margin: 0;
+      font-size: 1.7rem;
+    }
+
+    .identity p {
+      margin: 0.25rem 0 0;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .site-nav a {
+      color: var(--sand);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(250, 250, 248, 0.28);
+    }
+
+    .site-nav a:hover {
+      background-color: rgba(250, 250, 248, 0.14);
+      border-color: var(--amber);
+    }
+
+    main.container {
+      padding: 1.75rem 1rem 2.75rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .card-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 6px rgba(15, 61, 62, 0.06);
+    }
+
+    .section-title {
+      margin: 0 0 0.75rem;
+      font-size: 1.28rem;
+      color: var(--teal);
+      border-bottom: 2px solid var(--amber);
+      padding-bottom: 0.35rem;
+      display: inline-block;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .project-item {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 1rem;
+      background-color: #fdfdfc;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .project-item h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      color: var(--slate);
+    }
+
+    .project-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1 1 auto;
+    }
+
+    .stack-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: #e6f0f0;
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .skills-list {
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skills-list li {
+      background-color: var(--slate);
+      color: var(--sand);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .repo-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .repo-table th,
+    .repo-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .repo-table th {
+      color: var(--teal);
+      width: 34%;
+    }
+
+    .copy-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cmd-box {
+      background-color: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      font-family: Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--slate);
+    }
+
+    .copy-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--teal);
+      border-radius: 6px;
+      background-color: var(--teal);
+      color: var(--sand);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .copy-btn:hover {
+      background-color: #145254;
+    }
+
+    .copy-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--amber-deep);
+    }
+
+    .site-footer {
+      background-color: var(--slate);
+      color: var(--sand);
+      padding: 1.2rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-flex {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-flex a {
+      color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="container header-flex">
+      <div class="identity">
+        <h1>Arshpreet Singh</h1>
+        <p>Roll No. 2610990230 | B.E. CSE (1st Year), Chitkara University, Punjab</p>
+      </div>
+      <nav class="site-nav" aria-label="Portfolio sections">
+        <a href="#about">Profile</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#repo">Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card-box" id="about">
+      <h2 class="section-title">Developer Profile</h2>
+      <p>First-year Computer Science &amp; Engineering student building fast web interfaces, C/Python command-line utilities, and embedded sensor prototypes at Chitkara University.</p>
+      <p>Contact: <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a></p>
+    </section>
+
+    <section class="card-box" id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid">
+        <article class="project-item">
+          <span class="stack-tag">Web Application</span>
+          <h3>Developer Gear Catalogue</h3>
+          <p>Interactive workstation hardware storefront with live category filtering and a dynamic kit selection counter.</p>
+        </article>
+        <article class="project-item">
+          <span class="stack-tag">Campus Portal</span>
+          <h3>Student Innovation Hub</h3>
+          <p>University project showcase where student teams browse active incubation tracks and submit new prototype proposals.</p>
+        </article>
+        <article class="project-item">
+          <span class="stack-tag">C &amp; Shell</span>
+          <h3>Campus Link &amp; Asset Checker</h3>
+          <p>Command-line utility that scans static campus sites for broken internal anchors and missing image captions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card-box" id="skills">
+      <h2 class="section-title">Technical Skills</h2>
+      <ul class="skills-list">
+        <li>C Programming</li>
+        <li>Python Scripting</li>
+        <li>JavaScript (ES6+)</li>
+        <li>Responsive Web Design</li>
+        <li>ESP32 &amp; Sensor Telemetry</li>
+        <li>Git &amp; GitHub Pages</li>
+        <li>Linux CLI</li>
+        <li>Technical Documentation</li>
+      </ul>
+    </section>
+
+    <section class="card-box" id="repo">
+      <h2 class="section-title">Open-Source Repository &amp; Hosting</h2>
+      <table class="repo-table">
+        <tbody>
+          <tr>
+            <th scope="row">Repository Name</th>
+            <td><code>arshpreet-2610990230-portfolio</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Publish Source</th>
+            <td>Branch <code>main</code>, root directory (<code>/index.html</code>)</td>
+          </tr>
+          <tr>
+            <th scope="row">Hosting Setup</th>
+            <td>Self-contained static site served over HTTPS with zero third-party tracking scripts</td>
+          </tr>
+          <tr>
+            <th scope="row">Deployment Flow</th>
+            <td>Automated static publishing from the <code>main</code> branch on each push</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="copy-row">
+        <code class="cmd-box" id="deploy-cmd">git add index.html &amp;&amp; git commit -m "Publish portfolio" &amp;&amp; git push origin main</code>
+        <button type="button" class="copy-btn" id="copy-cmd-btn">Copy Git Command</button>
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-flex">
+      <span>Arshpreet Singh | Software &amp; Hardware Portfolio</span>
+      <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copy-cmd-btn").addEventListener("click", function () {
+      const cmd = document.getElementById("deploy-cmd").textContent;
+      const status = document.getElementById("copy-status");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(function () {
+          status.textContent = "Command copied.";
+        }).catch(function () {
+          status.textContent = "Select and copy command manually.";
+        });
+      } else {
+        status.textContent = "Select and copy command manually.";
+      }
+    });
+  </script>
+</body>
+</html>

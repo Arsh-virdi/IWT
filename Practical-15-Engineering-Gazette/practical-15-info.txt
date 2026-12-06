@@ -1,0 +1,18 @@
+PRACTICAL 15 | CHITKARA ENGINEERING GAZETTE RESPONSIVE
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Design a responsive university gazette using viewport units, relative sizing, breakpoints, and media queries across mobile, tablet, and desktop screens.
+
+[DELIVERABLES IN FOLDER]
+* p15-engineering-gazette.html
+* assets/campus.jpg
+* assets/fest.jpg
+
+[IMPLEMENTATION NOTES]
+1. Combines viewport units (vw, vh), relative rem sizing, and fluid clamp() expressions for body font-size, masthead padding, heading scale, and .lead-media img height.
+2. Defines three distinct breakpoints: mobile @media (max-width: 600px) stacking .portal-main and .gazette-nav ul, tablet @media (min-width: 601px) and (max-width: 960px) splitting .lead-story and 2-column .briefs-grid, and desktop @media (min-width: 961px) placing .portal-main in a 2.1fr 1fr grid.
+3. Embeds local assets/fest.jpg (720x440) and assets/campus.jpg (480x300) with Georgia serif editorial typography, Segoe UI metadata strips, and 44px minimum navigation links.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

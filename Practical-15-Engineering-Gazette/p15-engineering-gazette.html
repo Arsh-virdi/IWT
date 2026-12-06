@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitkara Engineering Gazette | Arshpreet Singh</title>
+  <style>
+    :root {
+      --teal: #0f3d3e;
+      --slate: #1e293b;
+      --sand: #fafaf8;
+      --amber: #d97706;
+      --amber-deep: #b45309;
+      --paper: #ffffff;
+      --rule: #cbd5e1;
+      --muted: #475569;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--sand);
+      color: var(--slate);
+      font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.08rem);
+      line-height: 1.6;
+    }
+
+    a[href] {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .masthead {
+      background-color: var(--teal);
+      color: var(--sand);
+      padding: clamp(1rem, 2.5vw, 2rem) 4vw;
+      border-bottom: 4px solid var(--amber);
+    }
+
+    .masthead-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .edition-strip {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: #e2e8f0;
+      border-bottom: 1px solid rgba(250, 250, 248, 0.25);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3.2vw, 2.75rem);
+      line-height: 1.15;
+    }
+
+    .masthead-sub {
+      margin: 0.35rem 0 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+      color: #f1f5f9;
+    }
+
+    .gazette-nav {
+      background-color: var(--slate);
+      padding: 0 4vw;
+    }
+
+    .gazette-nav ul {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      max-width: 1120px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .gazette-nav a {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      color: var(--sand);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .gazette-nav a:hover {
+      background-color: var(--teal);
+      color: #fbbf24;
+    }
+
+    .portal-main {
+      width: 92%;
+      max-width: 1120px;
+      margin: 1.75rem auto 2.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .lead-story {
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .lead-media img {
+      display: block;
+      width: 100%;
+      height: clamp(210px, 34vh, 360px);
+      object-fit: cover;
+    }
+
+    .lead-copy {
+      padding: 1.25rem;
+    }
+
+    .section-tag {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--amber-deep);
+      margin-bottom: 0.4rem;
+    }
+
+    .lead-copy h2 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.3rem, 2.3vw, 1.95rem);
+      color: var(--teal);
+      line-height: 1.25;
+    }
+
+    .lead-copy p {
+      margin: 0 0 0.75rem;
+    }
+
+    .byline {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .briefs-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .brief-card {
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 1.1rem;
+    }
+
+    .brief-card h3 {
+      margin: 0.2rem 0 0.5rem;
+      font-size: clamp(1.08rem, 1.5vw, 1.3rem);
+      color: var(--slate);
+    }
+
+    .brief-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .campus-sidebar {
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1.15rem;
+    }
+
+    .campus-sidebar h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+      color: var(--teal);
+      border-bottom: 2px solid var(--amber);
+      padding-bottom: 0.35rem;
+    }
+
+    .campus-sidebar img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .notice-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .notice-list li + li {
+      margin-top: 0.5rem;
+    }
+
+    .gazette-footer {
+      background-color: var(--teal);
+      color: var(--sand);
+      padding: 1.25rem 4vw;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .footer-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-wrap a {
+      color: #fbbf24;
+    }
+
+    /* Mobile breakpoint (<= 600px) */
+    @media (max-width: 600px) {
+      .portal-main {
+        width: 94%;
+        grid-template-columns: 1fr;
+      }
+
+      .briefs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gazette-nav ul {
+        flex-direction: column;
+      }
+    }
+
+    /* Tablet breakpoint (601px - 960px) */
+    @media (min-width: 601px) and (max-width: 960px) {
+      .portal-main {
+        grid-template-columns: 1fr;
+      }
+
+      .lead-story {
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+      }
+
+      .lead-media img {
+        height: 100%;
+        min-height: 240px;
+      }
+
+      .briefs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Desktop breakpoint (>= 961px) */
+    @media (min-width: 961px) {
+      .portal-main {
+        grid-template-columns: 2.1fr 1fr;
+        align-items: start;
+      }
+
+      .lead-story {
+        grid-column: 1 / -1;
+        grid-template-columns: 1.25fr 1fr;
+        align-items: center;
+      }
+
+      .lead-media img {
+        height: 320px;
+      }
+
+      .briefs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-wrap">
+      <div class="edition-strip">
+        <span>Chitkara University, Punjab</span>
+        <span>Department of Computer Science &amp; Engineering</span>
+        <span>Student Desk Edition</span>
+      </div>
+      <h1>Chitkara Engineering Gazette</h1>
+      <p class="masthead-sub">Campus engineering dispatches, lab schedules, and student club updates</p>
+    </div>
+  </header>
+
+  <nav class="gazette-nav" aria-label="Gazette sections">
+    <ul>
+      <li><a href="#top-story">Lead Dispatch</a></li>
+      <li><a href="#campus-briefs">Department Briefs</a></li>
+      <li><a href="#lab-bulletins">Lab Bulletins</a></li>
+    </ul>
+  </nav>
+
+  <main class="portal-main">
+    <article class="lead-story" id="top-story">
+      <div class="lead-media">
+        <img src="assets/fest.jpg" alt="Students collaborating at the Chitkara engineering tech fest booth" width="720" height="440">
+      </div>
+      <div class="lead-copy">
+        <span class="section-tag">Annual Tech Fest</span>
+        <h2>First-Year CSE Teams Demo Embedded Monitors at Turing Block</h2>
+        <p>Twenty-four student groups presented sensor dashboards, local weather loggers, and campus bus trackers during the weekend engineering exhibition.</p>
+        <p>Judges from the faculty reviewed source repositories, circuit diagrams, and browser accessibility scores directly at the demo tables.</p>
+        <div class="byline">Reported by Arshpreet Singh, Roll No. 2610990230</div>
+      </div>
+    </article>
+
+    <section class="briefs-grid" id="campus-briefs" aria-label="Department news briefs">
+      <article class="brief-card">
+        <span class="section-tag">Systems Lab</span>
+        <h3>Linux Workstation Image Updated</h3>
+        <p>Lab 402 desktops now run an updated LTS container toolkit with preinstalled C compilers, Git CLI, and automated code linters.</p>
+      </article>
+
+      <article class="brief-card">
+        <span class="section-tag">Design Clinic</span>
+        <h3>Mobile Usability &amp; UI Review</h3>
+        <p>Friday afternoon office hours help student project teams test phone layouts, keyboard navigation, and readable typography before demo day.</p>
+      </article>
+
+      <article class="brief-card">
+        <span class="section-tag">Library Tech</span>
+        <h3>Offline Reference Mirror Online</h3>
+        <p>Students on the hostel subnet can browse MDN web standards archives and RFC mirrors without external bandwidth delays.</p>
+      </article>
+
+      <article class="brief-card">
+        <span class="section-tag">Coding Club</span>
+        <h3>Weekend Bug Triage Sprint</h3>
+        <p>Open-source maintainers from senior batches will guide first-year contributors through issue reproduction and pull request checks.</p>
+      </article>
+    </section>
+
+    <aside class="campus-sidebar" id="lab-bulletins" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title">Campus Bulletin</h2>
+      <img src="assets/campus.jpg" alt="Main academic block courtyard at Chitkara University" width="480" height="300">
+      <ul class="notice-list">
+        <li>Autumn semester project demo registration opens Monday at 09:00 AM.</li>
+        <li>Robotics Bay safety orientation runs every Wednesday at 03:30 PM.</li>
+        <li>Student portfolio hosting clinic takes place in Newton Block Lab 2.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="gazette-footer">
+    <div class="footer-wrap">
+      <span>Arshpreet Singh | 2610990230 | B.E. CSE (1st Year)</span>
+      <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Gear Catalogue | Arshpreet Singh</title>
+  <style>
+    :root {
+      --teal: #0f3d3e;
+      --slate: #1e293b;
+      --sand: #fafaf8;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --surface: #ffffff;
+      --border: #d6d3cd;
+      --muted: #475569;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--sand);
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    a[href],
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .site-header {
+      background-color: var(--teal);
+      color: var(--sand);
+      border-bottom: 4px solid var(--amber);
+      padding: 1.25rem 1rem;
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-block p {
+      margin: 0.2rem 0 0;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-nav a {
+      color: var(--sand);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .header-nav a:hover {
+      background-color: rgba(250, 250, 248, 0.14);
+    }
+
+    .kit-counter {
+      background-color: var(--amber);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+    }
+
+    .catalogue-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.75rem 1rem 2.5rem;
+    }
+
+    .intro-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro-bar h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.35rem;
+      color: var(--teal);
+    }
+
+    .intro-bar p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--teal);
+      border-radius: 6px;
+      background-color: var(--surface);
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn:hover {
+      background-color: #e6f0f0;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--teal);
+      color: var(--sand);
+    }
+
+    /* Core Flexbox catalogue container: 4 cards fit across 1100px desktop and wrap cleanly at 360px */
+    .gear-flex-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 1.25rem;
+    }
+
+    .gear-card {
+      flex: 1 1 200px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 61, 62, 0.08);
+    }
+
+    .gear-card[hidden] {
+      display: none;
+    }
+
+    .gear-media {
+      background-color: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gear-media img {
+      display: block;
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .gear-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1 1 auto;
+    }
+
+    .gear-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--amber-dark);
+    }
+
+    .gear-body h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--slate);
+    }
+
+    .gear-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .gear-footer {
+      padding: 0 1rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .gear-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--teal);
+    }
+
+    .add-kit-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid var(--teal);
+      border-radius: 6px;
+      background-color: var(--teal);
+      color: var(--sand);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .add-kit-btn:hover {
+      background-color: #155254;
+    }
+
+    .add-kit-btn.added {
+      background-color: var(--amber);
+      border-color: var(--amber-dark);
+      color: #0f172a;
+    }
+
+    .specs-panel {
+      margin-top: 2rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+    }
+
+    .specs-panel h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.1rem;
+      color: var(--teal);
+    }
+
+    .specs-panel p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      background-color: var(--slate);
+      color: var(--sand);
+      padding: 1.25rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-inner a {
+      color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1>Developer Gear Catalogue</h1>
+        <p>Curated workstation gear and accessories for engineering students</p>
+      </div>
+      <nav class="header-nav" aria-label="Catalogue navigation">
+        <a href="#hardware-list">Hardware</a>
+        <a href="#kit-notes">Buying Guide</a>
+        <span class="kit-counter" id="kit-counter" aria-live="polite">Kit items: 0</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="catalogue-shell">
+    <section id="hardware-list" aria-labelledby="catalogue-heading">
+      <div class="intro-bar">
+        <div>
+          <h2 id="catalogue-heading">Workstation Essentials</h2>
+          <p>Four peripherals selected for daily coding, debugging, and lab sessions.</p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter hardware by type">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (4)</button>
+          <button type="button" class="filter-btn" data-filter="input" aria-pressed="false">Input</button>
+          <button type="button" class="filter-btn" data-filter="audio" aria-pressed="false">Audio &amp; Hubs</button>
+        </div>
+      </div>
+
+      <div class="gear-flex-grid" id="gear-grid">
+        <article class="gear-card" data-category="input">
+          <div class="gear-media">
+            <img src="assets/keyboard.jpg" alt="Compact mechanical keyboard with tactile switches on desk" width="400" height="260">
+          </div>
+          <div class="gear-body">
+            <span class="gear-category">Input Device</span>
+            <h3>Tactile 75% Keyboard</h3>
+            <p>Hot-swappable brown switches, braided USB-C cable, and N-key rollover for terminal shortcuts.</p>
+          </div>
+          <div class="gear-footer">
+            <span class="gear-price">Rs. 3,499</span>
+            <button type="button" class="add-kit-btn" data-item="Tactile 75% Keyboard">Select Item</button>
+          </div>
+        </article>
+
+        <article class="gear-card" data-category="input">
+          <div class="gear-media">
+            <img src="assets/mouse.jpg" alt="Matte charcoal wireless ergonomic mouse" width="400" height="260">
+          </div>
+          <div class="gear-body">
+            <span class="gear-category">Input Device</span>
+            <h3>Precision Wireless Mouse</h3>
+            <p>Dual-mode Bluetooth and 2.4 GHz receiver with adjustable DPI and quiet primary clicks.</p>
+          </div>
+          <div class="gear-footer">
+            <span class="gear-price">Rs. 1,899</span>
+            <button type="button" class="add-kit-btn" data-item="Precision Wireless Mouse">Select Item</button>
+          </div>
+        </article>
+
+        <article class="gear-card" data-category="audio">
+          <div class="gear-media">
+            <img src="assets/headphones.jpg" alt="Over-ear studio headphones with padded headband" width="400" height="260">
+          </div>
+          <div class="gear-body">
+            <span class="gear-category">Audio</span>
+            <h3>Closed-Back Studio Headset</h3>
+            <p>Passive noise isolation for shared lab rooms plus detachable boom mic for code reviews.</p>
+          </div>
+          <div class="gear-footer">
+            <span class="gear-price">Rs. 2,750</span>
+            <button type="button" class="add-kit-btn" data-item="Closed-Back Studio Headset">Select Item</button>
+          </div>
+        </article>
+
+        <article class="gear-card" data-category="audio">
+          <div class="gear-media">
+            <img src="assets/usb_hub.jpg" alt="Aluminum multi-port USB-C hub adapter" width="400" height="260">
+          </div>
+          <div class="gear-body">
+            <span class="gear-category">Connectivity</span>
+            <h3>7-Port USB-C Hub</h3>
+            <p>HDMI 4K output, Gigabit Ethernet, SD card slot, and 100W pass-through charging.</p>
+          </div>
+          <div class="gear-footer">
+            <span class="gear-price">Rs. 1,650</span>
+            <button type="button" class="add-kit-btn" data-item="7-Port USB-C Hub">Select Item</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="specs-panel" id="kit-notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Bundle Compatibility &amp; Setup Notes</h2>
+      <p>Every peripheral in this catalogue works plug-and-play across Linux, macOS, and Windows laptops without proprietary drivers. The 7-port hub delivers full 100W USB-C pass-through charging for thin-and-light student ultrabooks.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Prepared by Arshpreet Singh (Roll No. 2610990230), B.E. CSE 1st Year, Chitkara University, Punjab</span>
+      <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".gear-card");
+      const addButtons = document.querySelectorAll(".add-kit-btn");
+      const counter = document.getElementById("kit-counter");
+      const selected = new Set();
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = button.dataset.filter;
+          filterButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn === button)));
+          cards.forEach((card) => {
+            card.hidden = target !== "all" && card.dataset.category !== target;
+          });
+        });
+      });
+
+      addButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const name = button.dataset.item;
+          if (selected.has(name)) {
+            selected.delete(name);
+            button.classList.remove("added");
+            button.textContent = "Select Item";
+          } else {
+            selected.add(name);
+            button.classList.add("added");
+            button.textContent = "In Kit";
+          }
+          counter.textContent = "Kit items: " + selected.size;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

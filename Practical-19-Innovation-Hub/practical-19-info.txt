@@ -1,0 +1,16 @@
+PRACTICAL 19 | STUDENT INNOVATION HUB BOOTSTRAP PORTAL
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Build a student innovation hub utilizing Bootstrap 5 navbar, responsive navigation, cards, forms, buttons, and grid layout.
+
+[DELIVERABLES IN FOLDER]
+* p19-innovation-hub.html
+
+[IMPLEMENTATION NOTES]
+1. Uses Bootstrap 5.3.3 CSS and bundle JS to implement a collapsible navbar.navbar-expand-lg (.hub-navbar with #hubNavMenu toggler), a 2-column hero section (#overview), 3-column incubation track cards (#tracks), and a proposal grid (#proposal-list).
+2. Builds #idea-form with Bootstrap .form-control, .form-select, .btn-teal (min-height: 44px), and novalidate JS checking for #studentName, #studentEmail, #ideaTitle, #ideaTrack, and #ideaSummary.
+3. Prepends validated proposals dynamically as new col-12 col-md-6 col-lg-4 cards in #proposal-list, updates #proposal-count, and displays status alerts in #form-feedback (role="alert").
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

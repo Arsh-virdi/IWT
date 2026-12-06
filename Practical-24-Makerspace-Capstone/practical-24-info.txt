@@ -1,0 +1,20 @@
+PRACTICAL 24 | MAKERSPACE CAPSTONE WEB PORTAL
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Build and prepare a complete responsive web portal integrating HTML5, CSS3, Bootstrap 5, optimization, accessibility, and deployment practices.
+
+[DELIVERABLES IN FOLDER]
+* p24-makerspace-capstone/index.html
+* p24-capstone-spec.md
+* p24-makerspace-capstone/assets/campus.jpg
+* p24-makerspace-capstone/assets/favicon.ico
+* p24-makerspace-capstone/assets/fest.jpg
+
+[IMPLEMENTATION NOTES]
+1. Integrates semantic HTML5 landmarks, favicon, Bootstrap 5.3.3 collapsible navbar (#makerNav), 12-column station cards (#benches), .table-responsive timetable (#workshop-table), and custom CSS3 tokens (--teal, --slate, --sand, --amber).
+2. Configures #booking-form (novalidate) with JS trimming and validation across #bookerName, #bookerRoll, #bookerEmail, #workshopChoice, and #projectGoal, rendering .alert-danger or .alert-success inside #booking-feedback (role="alert").
+3. Applies fetchpriority="high" (640x400) on hero assets/fest.jpg, loading="lazy" (520x320) on station images, 44px .btn-maker targets, :focus-visible outlines, and @media (prefers-reduced-motion: reduce) transition resets.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.
