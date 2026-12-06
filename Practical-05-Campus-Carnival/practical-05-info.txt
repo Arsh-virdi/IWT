@@ -1,0 +1,20 @@
+PRACTICAL 05 | CAMPUS ROBOTICS & CULTURAL CARNIVAL
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Create a college carnival webpage embedding images, audio, and video with HTML5 multimedia tags and attributes.
+
+[DELIVERABLES IN FOLDER]
+* p05-campus-carnival.html
+* assets/campus.jpg
+* assets/campus_tour.wav
+* assets/fest.jpg
+* assets/fest_clip.mp4
+
+[IMPLEMENTATION NOTES]
+1. Embeds local images (assets/fest.jpg and assets/campus.jpg) inside <figure> and <figcaption> blocks with descriptive alt attributes and explicit width="800" height="500" dimensions.
+2. Configures HTML5 <audio controls preload="metadata"> with <source src="assets/campus_tour.wav" type="audio/wav"> and <video controls width="640" height="360" poster="assets/fest.jpg" preload="metadata"> with <source src="assets/fest_clip.mp4" type="video/mp4"> and fallback text.
+3. Arranges media cards in a two-column .media-grid (grid-template-columns: 1fr 1fr) inside a 980px .wrapper that stacks to 1fr below 740px while constraining img, video, and audio widths.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

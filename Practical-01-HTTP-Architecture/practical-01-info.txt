@@ -1,0 +1,16 @@
+PRACTICAL 01 | CLIENT-SERVER HTTP TRACE & DEVTOOLS SPEC
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Study the Client-Server model and inspect live HTTP requests and responses using Browser Developer Tools.
+
+[DELIVERABLES IN FOLDER]
+* p01-http-architecture.md
+
+[IMPLEMENTATION NOTES]
+1. Documents specification LAB-01-HTTP-TRACE covering client requester roles, origin HTTP daemon responder roles, TCP port 80 plaintext HTTP, and TCP port 443 HTTPS over TLS.
+2. Breaks down the four-stage transaction sequence (DNS lookup, TCP 3-way handshake and TLS verification, request framing with GET/POST and Host/User-Agent/Accept-Language headers, and subresource cascade).
+3. Captures packet and header fields for https://www.wikipedia.org (GET /, 200 OK, HTTP/2 h2 protocol, Content-Type: text/html; charset=UTF-8, gzip/br encoding) alongside a Chromium DevTools Network waterfall runbook (Headers, Response, Timing).
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hackathon Team Enrollment</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #fafaf8;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    .hack-banner {
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      padding: 26px 20px;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .hack-banner h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      line-height: 1.2;
+    }
+
+    .hack-banner p {
+      margin: 0;
+      color: #e2e8f0;
+    }
+
+    main {
+      padding: 26px 0 42px;
+    }
+
+    .enroll-form {
+      background-color: #ffffff;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+      padding: 24px 26px;
+    }
+
+    .form-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      color: #0f3d3e;
+      margin-bottom: 5px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #d97706;
+      border-color: #0f3d3e;
+    }
+
+    input:user-invalid,
+    textarea:user-invalid {
+      border-color: #b91c1c;
+      background-color: #fef2f2;
+    }
+
+    small {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.84rem;
+      color: #475569;
+    }
+
+    .submit-btn {
+      background-color: #0f3d3e;
+      color: #ffffff;
+      border: 2px solid #0f3d3e;
+      padding: 11px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .confirm-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: #fef3c7;
+      border-left: 4px solid #d97706;
+      color: #1e293b;
+      font-weight: 600;
+      display: none;
+    }
+
+    .confirm-box.show {
+      display: block;
+    }
+
+    @media (max-width: 620px) {
+      .form-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .enroll-form {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hack-banner">
+    <div class="container">
+      <h1>Hackathon Team Enrollment</h1>
+      <p>24-Hour Campus Build Sprint | Turing Block Auditorium, Chitkara University</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="hackForm" class="enroll-form">
+      <div class="form-pair">
+        <div class="input-group">
+          <label for="teamName">Team Name</label>
+          <input
+            type="text"
+            id="teamName"
+            name="teamName"
+            minlength="3"
+            maxlength="28"
+            placeholder="e.g. KernelPulse"
+            required
+          >
+          <small>3 to 28 characters; letters, numbers, or hyphens.</small>
+        </div>
+
+        <div class="input-group">
+          <label for="leaderRoll">Team Lead Roll Number</label>
+          <input
+            type="text"
+            id="leaderRoll"
+            name="leaderRoll"
+            value="2610990230"
+            pattern="261099[0-9]{4}"
+            required
+          >
+          <small>10-digit Chitkara roll number starting with 261099.</small>
+        </div>
+      </div>
+
+      <div class="form-pair">
+        <div class="input-group">
+          <label for="leadEmail">Team Lead Email</label>
+          <input
+            type="email"
+            id="leadEmail"
+            name="leadEmail"
+            value="arshpreet0230.becse26@chitkara.edu.in"
+            required
+          >
+          <small>Official university email ending in @chitkara.edu.in.</small>
+        </div>
+
+        <div class="input-group">
+          <label for="teamSize">Team Size (Members)</label>
+          <input
+            type="number"
+            id="teamSize"
+            name="teamSize"
+            min="2"
+            max="4"
+            value="3"
+            required
+          >
+          <small>Allowed squad count is between 2 and 4 participants.</small>
+        </div>
+      </div>
+
+      <div class="form-pair">
+        <div class="input-group">
+          <label for="leadPhone">Contact Phone (10 Digits)</label>
+          <input
+            type="tel"
+            id="leadPhone"
+            name="leadPhone"
+            pattern="[0-9]{10}"
+            placeholder="9876543210"
+            required
+          >
+          <small>Enter 10 numeric digits without spaces or country code.</small>
+        </div>
+
+        <div class="input-group">
+          <label for="repoUrl">Public Git Repository URL</label>
+          <input
+            type="url"
+            id="repoUrl"
+            name="repoUrl"
+            placeholder="https://github.com/username/project-starter"
+            required
+          >
+          <small>Must start with https:// or http:// for automated check-in.</small>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="pitchSummary">Problem Statement &amp; Architecture Summary</label>
+        <textarea
+          id="pitchSummary"
+          name="pitchSummary"
+          rows="4"
+          minlength="20"
+          maxlength="240"
+          placeholder="Describe what your team is building and which campus or civic problem it addresses..."
+          required
+        ></textarea>
+        <small>Minimum 20 characters, maximum 240 characters.</small>
+      </div>
+
+      <button type="submit" class="submit-btn">Enroll Team</button>
+      <div id="enrollMessage" class="confirm-box" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const hackForm = document.getElementById("hackForm");
+    const enrollMessage = document.getElementById("enrollMessage");
+
+    hackForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!hackForm.checkValidity()) {
+        hackForm.reportValidity();
+        return;
+      }
+      const team = document.getElementById("teamName").value.trim();
+      const size = document.getElementById("teamSize").value;
+      enrollMessage.textContent = "Team " + team + " (" + size + " members) passed validation and is queued for table assignment.";
+      enrollMessage.classList.add("show");
+    });
+  </script>
+</body>
+</html>

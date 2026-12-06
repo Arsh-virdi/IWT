@@ -1,0 +1,17 @@
+PRACTICAL 11 | COMPUTING SOCIETY DIGEST & CSS CASCADE
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Style a computing society digest using inline, internal, and external CSS covering selectors, color models, units, and typography.
+
+[DELIVERABLES IN FOLDER]
+* p11-computing-digest.html
+* p11-digest.css
+
+[IMPLEMENTATION NOTES]
+1. Combines external styles in p11-digest.css, internal <style> rules for .sidebar-box and .palette-chip-row, and inline style attributes on the issue kicker, .chip badges, and submission callout.
+2. Demonstrates hex (#0f3d3e, #fafaf8), rgb(30, 41, 59), and hsl(180, 22%, 95%) / hsl(32, 95%, 44%) color values alongside px, rem, em, and percentage (%) sizing units.
+3. Arranges main digest articles and aside meetups in a 62%/35% .article-grid (3% gap) that switches to 100% single-column layout at @media (max-width: 720px).
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

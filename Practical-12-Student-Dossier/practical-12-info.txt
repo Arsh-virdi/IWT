@@ -1,0 +1,16 @@
+PRACTICAL 12 | STUDENT DOSSIER SELECTORS & SPECIFICITY
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Build a student dossier page illustrating element, class, ID, attribute, and combinator CSS selectors alongside specificity and inheritance.
+
+[DELIVERABLES IN FOLDER]
+* p12-student-dossier.html
+
+[IMPLEMENTATION NOTES]
+1. Exercises element (body, article), class (.dossier-wrap, .spec-badge), ID (#dossier-summary), and attribute selectors (input[type="text"], input[type="email"], a[target="_blank"]) inside a 920px layout.
+2. Applies descendant (section p), child (.course-list > li), and adjacent-sibling (h2 + p) combinators and resolves specificity conflict via #priority-winner.priority-note over .priority-note.
+3. Demonstrates property inheritance and explicit border: inherit inside .inherited-card and .border-inherit-demo, collapsing .spec-grid to one column below 640px.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

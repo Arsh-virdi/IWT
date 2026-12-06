@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dossier | Arshpreet Singh</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Element selector + CSS inheritance root */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #fafaf8;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* Element selector */
+    article {
+      background-color: #ffffff;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    /* Class selector */
+    .dossier-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 26px 18px 42px;
+    }
+
+    /* ID selector: specificity (1, 0, 0) */
+    #dossier-summary {
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      padding: 26px 24px;
+      border-radius: 10px;
+      border-bottom: 4px solid #d97706;
+      margin-bottom: 22px;
+    }
+
+    #dossier-summary h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+
+    /* Inheritance example: child <p> inherits font-family, line-height, and color unless overridden */
+    .inherited-card {
+      color: #0f3d3e;
+      font-family: Georgia, "Times New Roman", serif;
+      border: 2px solid #0f3d3e;
+      padding: 18px 20px;
+      border-radius: 8px;
+      background-color: #f2f7f7;
+    }
+
+    .inherited-card p {
+      margin: 0 0 10px;
+    }
+
+    .inherited-card .border-inherit-demo {
+      border: inherit;
+      padding: 10px 12px;
+      background-color: #ffffff;
+      border-radius: 6px;
+      color: #1e293b;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* Descendant combinator */
+    section p {
+      margin-top: 0;
+    }
+
+    /* Child combinator */
+    .course-list > li {
+      padding: 8px 10px;
+      background-color: #f4f6f6;
+      border-left: 4px solid #0f3d3e;
+      margin-bottom: 8px;
+      list-style: none;
+    }
+
+    .course-list {
+      padding-left: 0;
+      margin: 10px 0 0;
+    }
+
+    /* Adjacent-sibling combinator */
+    h2 + p {
+      color: #0f3d3e;
+      font-weight: 600;
+    }
+
+    /* Attribute selectors */
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1e293b;
+      background-color: #fafaf8;
+      margin-bottom: 12px;
+    }
+
+    a[target="_blank"] {
+      display: inline-block;
+      padding: 7px 14px;
+      background-color: #0f3d3e;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 6px;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+
+    a[target="_blank"]:hover {
+      background-color: #d97706;
+    }
+
+    /* Specificity comparison badges */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .spec-item {
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #fafaf8;
+    }
+
+    .spec-badge {
+      display: inline-block;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #fef3c7;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .spec-badge.id-tier {
+      background-color: #0f3d3e;
+      color: #ffffff;
+    }
+
+    /* Specificity battle demo: ID + class vs element */
+    .priority-note {
+      color: #475569;
+    }
+
+    #priority-winner.priority-note {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #dossier-summary h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dossier-wrap">
+    <header id="dossier-summary">
+      <h1>Student Dossier: Arshpreet Singh</h1>
+      <p>Roll No. 2610990230 | B.E. CSE (1st Year, Chitkara University, Punjab)</p>
+    </header>
+
+    <main>
+      <section>
+        <article>
+          <h2>Enrolled Core Modules</h2>
+          <p>First-year engineering record updated for the current spring term.</p>
+          <ul class="course-list">
+            <li>26CSE0106: Web Engineering &amp; Document Architecture</li>
+            <li>26CSE0104: Data Structures in C11</li>
+            <li>26MAT0102: Discrete Mathematics &amp; Logic</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <article>
+          <h2>Campus Achievements &amp; Club Badges</h2>
+          <p>Verified milestones earned across coding sprints, robotics labs, and peer mentoring.</p>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="spec-badge">2026 | Hackathon</span>
+              <div><strong>Top 5 Finalist</strong> in Turing Block 24-Hour Campus Sprint</div>
+            </div>
+            <div class="spec-item">
+              <span class="spec-badge">2026 | Open Source</span>
+              <div><strong>12 Merged PRs</strong> on student utility and documentation tools</div>
+            </div>
+            <div class="spec-item">
+              <span class="spec-badge">2026 | Robotics</span>
+              <div><strong>Line-Follower Rig</strong> calibrated with ESP32 and IR sensor array</div>
+            </div>
+            <div class="spec-item">
+              <span class="spec-badge id-tier">Lead | ACM Chapter</span>
+              <div><strong>First-Year Representative</strong> for weekly peer coding clinics</div>
+            </div>
+          </div>
+          <p id="priority-winner" class="priority-note" style="margin-top: 14px;">
+            Active Standing: Eligible for summer undergraduate research mentorship and peer lab assistance.
+          </p>
+        </article>
+      </section>
+
+      <section>
+        <article class="inherited-card">
+          <h2>Academic Advisor Endorsement</h2>
+          <p>
+            Consistently builds reliable systems code, documents hardware test logs clearly, and supports peers during evening lab clinics.
+          </p>
+          <div class="border-inherit-demo">
+            Faculty Mentor Note: Recommended for the Autumn 2026 Student Systems Guild cohort.
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <article>
+          <h2>Verified Identity &amp; External Profiles</h2>
+          <p>Official university contact details and public developer profiles.</p>
+          <label for="dossierName"><strong>Student Name</strong></label>
+          <input type="text" id="dossierName" value="Arshpreet Singh (2610990230)" readonly>
+
+          <label for="dossierEmail"><strong>Academic Email</strong></label>
+          <input type="email" id="dossierEmail" value="arshpreet0230.becse26@chitkara.edu.in" readonly>
+
+          <div>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <a href="https://www.chitkara.edu.in/" target="_blank" rel="noopener noreferrer">Chitkara University</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

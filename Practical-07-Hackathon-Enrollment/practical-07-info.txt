@@ -1,0 +1,16 @@
+PRACTICAL 07 | HACKATHON TEAM ENROLLMENT VALIDATION
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Implement client-side HTML5 form validation using required, pattern, min, max, minlength, maxlength, email, and url attributes.
+
+[DELIVERABLES IN FOLDER]
+* p07-hackathon-enrollment.html
+
+[IMPLEMENTATION NOTES]
+1. Applies native HTML5 constraint attributes on #hackForm: minlength="3" maxlength="28" on #teamName, pattern="261099[0-9]{4}" on #leaderRoll, type="email" on #leadEmail, type="number" min="2" max="4" on #teamSize, type="tel" pattern="[0-9]{10}" on #leadPhone, type="url" on #repoUrl, and minlength="20" maxlength="240" on #pitchSummary, all marked required.
+2. Styles invalid interacted fields via input:user-invalid and textarea:user-invalid (#b91c1c border, #fef2f2 background) and renders field constraint hints in <small> elements.
+3. Runs hackForm.checkValidity() and hackForm.reportValidity() on submit before displaying confirmation in #enrollMessage (aria-live="polite"), with .form-pair collapsing below 620px.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

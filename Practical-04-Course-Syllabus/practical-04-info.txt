@@ -1,0 +1,16 @@
+PRACTICAL 04 | 26CSE0106 COURSE SYLLABUS & SCHEDULE
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Build a course syllabus and schedule webpage incorporating ordered, unordered, and nested lists, tables, internal anchors, and external links.
+
+[DELIVERABLES IN FOLDER]
+* p04-course-syllabus.html
+
+[IMPLEMENTATION NOTES]
+1. Implements unordered outcome bullets (<ul>), a nested ordered unit breakdown (<ol> containing nested <ul> topics for Units 1 to 3), and a semantic timetable <table> with <caption>, <thead>, <tbody>, and <th scope="col"> headers.
+2. Connects sections via <nav class="anchor-bar"> internal fragment links (#overview, #syllabus, #schedule, #resources) plus Back to top (#top) links and external references (MDN HTML Reference, W3C Validator, Chitkara University) with rel="noopener noreferrer".
+3. Wraps the timetable in .table-wrap (overflow-x: auto), styles alternating table rows (#f4f7f7) with #0f3d3e headers and #fef3c7 credit badges, and adapts padding under @media (max-width: 600px).
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

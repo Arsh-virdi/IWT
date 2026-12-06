@@ -1,0 +1,99 @@
+/* External stylesheet for Chitkara Computing Society Digest */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: #fafaf8; /* hex */
+  color: rgb(30, 41, 59);    /* rgb */
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.digest-shell {
+  width: 92%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 0 44px;
+}
+
+.digest-header {
+  background-color: #0f3d3e;
+  color: hsl(60, 20%, 98%);  /* hsl */
+  padding: 1.75rem 1.5rem;
+  border-radius: 10px;
+  border-bottom: 4px solid #d97706;
+}
+
+.digest-header h1 {
+  margin: 0 0 0.45em;
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.digest-header p {
+  margin: 0;
+  color: rgb(226, 232, 240);
+  font-size: 1rem;
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: 62% 35%;
+  gap: 3%;
+  margin-top: 1.5rem;
+  align-items: start;
+}
+
+.digest-entry {
+  background-color: #ffffff;
+  border: 1px solid rgb(216, 222, 228);
+  border-radius: 8px;
+  padding: 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.digest-entry h2 {
+  margin: 0 0 0.5em;
+  color: #0f3d3e;
+  font-size: 1.35rem;
+}
+
+.byline {
+  font-size: 0.9em;
+  color: hsl(215, 16%, 40%);
+  margin-bottom: 0.85em;
+  font-weight: 600;
+}
+
+.unit-note {
+  background-color: hsl(45, 93%, 94%);
+  border-left: 4px solid #d97706;
+  padding: 12px 14px;
+  border-radius: 6px;
+  margin-top: 1em;
+  font-size: 0.94rem;
+}
+
+.digest-footer {
+  margin-top: 1.5rem;
+  padding: 16px 20px;
+  background-color: rgb(30, 41, 59);
+  color: #fafaf8;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .article-grid {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+
+  .digest-header h1 {
+    font-size: 1.6rem;
+  }
+}

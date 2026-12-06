@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>26CSE0106 Web Engineering | Syllabus &amp; Schedule</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #fafaf8;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .course-header {
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      padding: 26px 20px;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .course-code {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fbbf24;
+      text-transform: uppercase;
+    }
+
+    .course-header h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      line-height: 1.25;
+    }
+
+    .anchor-bar {
+      background-color: #1e293b;
+      padding: 10px 0;
+    }
+
+    .anchor-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .anchor-links a {
+      color: #fafaf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .anchor-links a:hover {
+      color: #fbbf24;
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 24px 0 40px;
+    }
+
+    .course-card {
+      background-color: #ffffff;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+
+    .course-card h2 {
+      margin: 0 0 12px;
+      color: #0f3d3e;
+      font-size: 1.35rem;
+      border-bottom: 2px solid #eef2f3;
+      padding-bottom: 6px;
+    }
+
+    ul, ol {
+      margin: 8px 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 700;
+      color: #0f3d3e;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    thead th {
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      text-align: left;
+      padding: 11px 12px;
+      border: 1px solid #0f3d3e;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f4f7f7;
+    }
+
+    .badge-credit {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .ext-ref {
+      color: #0f3d3e;
+      font-weight: 600;
+    }
+
+    .ext-ref:hover {
+      color: #d97706;
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #b45309;
+      text-decoration: none;
+    }
+
+    .back-top:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .course-card {
+        padding: 18px 16px;
+      }
+
+      .course-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="course-header">
+    <div class="container">
+      <p class="course-code">Course Code: 26CSE0106 | B.E. CSE (1st Year)</p>
+      <h1>Web Engineering: Syllabus &amp; Weekly Schedule</h1>
+      <p>Student Copy: Arshpreet Singh (Roll No. 2610990230) | Chitkara University, Punjab</p>
+    </div>
+  </header>
+
+  <nav class="anchor-bar" aria-label="Course sections">
+    <div class="container anchor-links">
+      <a href="#overview">Outcomes</a>
+      <a href="#syllabus">Unit Syllabus</a>
+      <a href="#schedule">Weekly Schedule</a>
+      <a href="#resources">Documentation Links</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="overview" class="course-card">
+      <h2>Course Outcomes &amp; Prerequisites</h2>
+      <p>
+        This 4-credit studio course builds practical fluency in document structure, modern CSS layout,
+        client-side DOM scripting, and web accessibility standards.
+      </p>
+      <ul>
+        <li>Write valid HTML5 documents with clear heading hierarchy and landmark tags.</li>
+        <li>Design responsive multi-column layouts that hold steady from 360px phones to desktop screens.</li>
+        <li>Validate user input using native HTML constraints and accessible error feedback.</li>
+        <li>Deploy static and scripted web interfaces with clean directory organization.</li>
+      </ul>
+    </section>
+
+    <section id="syllabus" class="course-card">
+      <h2>Module Breakdown</h2>
+      <ol>
+        <li>
+          <strong>Unit 1: Document Architecture &amp; Media</strong>
+          <ul>
+            <li>HTTP request-response basics, MIME types, and relative paths.</li>
+            <li>Text formatting, lists, tables, figures, audio, and video embedding.</li>
+            <li>HTML5 forms: native controls, labels, and constraint validation attributes.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Unit 2: Cascade, Selectors &amp; Box Model</strong>
+          <ul>
+            <li>Inline, internal, and external stylesheet precedence rules.</li>
+            <li>Specificity scoring, combinators, and inherited typography properties.</li>
+            <li>Margin, border, padding, and <code>box-sizing: border-box</code> sizing.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Unit 3: Layout Systems &amp; Interactive Scripting</strong>
+          <ul>
+            <li>Flexbox alignment, CSS Grid tracks, and media query breakpoints.</li>
+            <li>DOM querying, event delegation, and live-region status updates.</li>
+            <li>SEO metadata, Open Graph tags, and WCAG keyboard navigation.</li>
+          </ul>
+        </li>
+      </ol>
+      <a class="back-top" href="#top">Back to top</a>
+    </section>
+
+    <section id="schedule" class="course-card">
+      <h2>Lab &amp; Lecture Timetable</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Spring Semester Weekly Plan (Turing Block Lab TB-204)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Week</th>
+              <th scope="col">Topic</th>
+              <th scope="col">Format</th>
+              <th scope="col">Deliverable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Weeks 1 to 2</td>
+              <td>Client-Server Model &amp; Semantic HTML5</td>
+              <td>2L + 2P <span class="badge-credit">Lab</span></td>
+              <td>Profile &amp; Department Pages</td>
+            </tr>
+            <tr>
+              <td>Weeks 3 to 4</td>
+              <td>Tables, Lists, Anchors &amp; Embedded Media</td>
+              <td>2L + 2P <span class="badge-credit">Lab</span></td>
+              <td>Course Guide &amp; Event Media Page</td>
+            </tr>
+            <tr>
+              <td>Weeks 5 to 6</td>
+              <td>Forms, Validation &amp; Accessibility Audits</td>
+              <td>2L + 2P <span class="badge-credit">Lab</span></td>
+              <td>Hostel, Hackathon &amp; Helpdesk Portals</td>
+            </tr>
+            <tr>
+              <td>Weeks 7 to 9</td>
+              <td>CSS Selectors, Box Model, Flex &amp; Grid</td>
+              <td>2L + 2P <span class="badge-credit">Lab</span></td>
+              <td>Campus Newsletter, Profile &amp; Storefront</td>
+            </tr>
+            <tr>
+              <td>Weeks 10 to 12</td>
+              <td>DOM State, Responsive UI &amp; Deployment</td>
+              <td>2L + 2P <span class="badge-credit">Capstone</span></td>
+              <td>Hosted Multi-Page Campus Site</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="back-top" href="#top">Back to top</a>
+    </section>
+
+    <section id="resources" class="course-card">
+      <h2>Official Reference Portals</h2>
+      <ul>
+        <li>
+          <a class="ext-ref" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">
+            MDN HTML Reference
+          </a>
+          for element attributes and ARIA semantics.
+        </li>
+        <li>
+          <a class="ext-ref" href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">
+            W3C Markup Validation Service
+          </a>
+          to verify document markup and standards compliance.
+        </li>
+        <li>
+          <a class="ext-ref" href="https://www.chitkara.edu.in/" target="_blank" rel="noopener noreferrer">
+            Chitkara University Academic Portal
+          </a>
+          for semester calendar updates.
+        </li>
+      </ul>
+      <p>
+        Need syllabus clarifications? Email
+        <a class="ext-ref" href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Club &amp; Hostel Registration</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #fafaf8;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    .portal-top {
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      padding: 24px 20px;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .portal-top h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .portal-top p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    main {
+      padding: 26px 0 42px;
+    }
+
+    .reg-card {
+      background-color: #ffffff;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+      padding: 24px 26px;
+    }
+
+    .field-row {
+      margin-bottom: 18px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #0f3d3e;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #d97706;
+      border-color: #0f3d3e;
+    }
+
+    fieldset {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 0 0 18px;
+      background-color: #f8faf9;
+    }
+
+    legend {
+      font-weight: 700;
+      color: #0f3d3e;
+      padding: 0 6px;
+    }
+
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      margin-top: 6px;
+    }
+
+    .option-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-submit {
+      background-color: #0f3d3e;
+      color: #ffffff;
+      border: 2px solid #0f3d3e;
+      padding: 11px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background-color: #0a2b2c;
+      border-color: #0a2b2c;
+    }
+
+    .btn-reset {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border: 2px solid #475569;
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background-color: #cbd5e1;
+      color: #0f172a;
+    }
+
+    .status-banner {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: #e6f4f1;
+      border-left: 4px solid #0f3d3e;
+      color: #0f3d3e;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    @media (max-width: 620px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reg-card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-top">
+    <div class="container">
+      <h1>Campus Club &amp; Hostel Registration</h1>
+      <p>Student Affairs Desk | Chitkara University, Punjab</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="hostelClubForm" class="reg-card">
+      <div class="field-grid">
+        <div class="field-row">
+          <label class="field-label" for="studentName">Student Full Name</label>
+          <input type="text" id="studentName" name="studentName" value="Arshpreet Singh" required>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="rollNumber">University Roll Number</label>
+          <input type="text" id="rollNumber" name="rollNumber" value="2610990230" required>
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-row">
+          <label class="field-label" for="campusPin">Hostel Portal Password</label>
+          <input type="password" id="campusPin" name="campusPin" placeholder="Enter 8+ character password" required>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="hostelBlock">Preferred Hostel Wing</label>
+          <select id="hostelBlock" name="hostelBlock" required>
+            <option value="">Select hostel wing</option>
+            <option value="marco-polo">Marco Polo Hostel (Block A)</option>
+            <option value="columbus">Columbus Residence (Block B)</option>
+            <option value="vinci">Leonardo Hostel (Quiet Study Wing)</option>
+            <option value="day-scholar">Day Scholar (Club Registration Only)</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Room Occupancy Preference</legend>
+        <div class="option-group">
+          <label class="option-item">
+            <input type="radio" name="roomType" value="single" checked>
+            Single Room (AC)
+          </label>
+          <label class="option-item">
+            <input type="radio" name="roomType" value="double">
+            Twin Sharing
+          </label>
+          <label class="option-item">
+            <input type="radio" name="roomType" value="triple">
+            Three-Bed Dorm
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Student Clubs to Join</legend>
+        <div class="option-group">
+          <label class="option-item">
+            <input type="checkbox" name="clubs" value="acm" checked>
+            ACM Coding Chapter
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="clubs" value="robotics">
+            Robotics Guild
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="clubs" value="linux">
+            Open Source &amp; Linux Group
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="clubs" value="photography">
+            Campus Media Society
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field-row">
+        <label class="field-label" for="extraNotes">Dietary Notes or Club Background</label>
+        <textarea id="extraNotes" name="extraNotes" rows="4" placeholder="Mention vegetarian mess preference, allergy notes, or prior club participation..."></textarea>
+      </div>
+
+      <div class="action-bar">
+        <button type="submit" class="btn-submit">Submit Registration</button>
+        <button type="reset" class="btn-reset">Reset Form</button>
+      </div>
+
+      <div id="regFeedback" class="status-banner" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const regForm = document.getElementById("hostelClubForm");
+    const regFeedback = document.getElementById("regFeedback");
+
+    regForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const roll = document.getElementById("rollNumber").value.trim();
+      regFeedback.textContent = "Registration recorded for " + name + " (" + roll + "). Confirmation sent to arshpreet0230.becse26@chitkara.edu.in.";
+      regFeedback.classList.add("visible");
+    });
+
+    regForm.addEventListener("reset", function () {
+      regFeedback.textContent = "";
+      regFeedback.classList.remove("visible");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School of Software Engineering | Chitkara University</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #fafaf8;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .site-header {
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      padding: 24px 20px;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .dept-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fbbf24;
+      margin: 0 0 6px;
+    }
+
+    .site-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      line-height: 1.2;
+    }
+
+    .site-header p {
+      margin: 0;
+      color: #e2e8f0;
+    }
+
+    .dept-nav {
+      background-color: #1e293b;
+      padding: 10px 20px;
+    }
+
+    .dept-nav ul {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .dept-nav a {
+      color: #fafaf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .dept-nav a:hover {
+      border-bottom-color: #d97706;
+      color: #fbbf24;
+    }
+
+    .layout-grid {
+      max-width: 1040px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .content-block {
+      background-color: #ffffff;
+      border: 1px solid #dbe2e8;
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+
+    .content-block h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: #0f3d3e;
+    }
+
+    .program-article {
+      padding: 14px 16px;
+      background-color: #f4f6f6;
+      border-left: 4px solid #0f3d3e;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .program-article:last-child {
+      margin-bottom: 0;
+    }
+
+    .program-article h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: #1e293b;
+    }
+
+    .program-article p {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .sidebar-panel {
+      background-color: #ffffff;
+      border: 1px solid #dbe2e8;
+      border-top: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .sidebar-panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: #0f3d3e;
+    }
+
+    .notice-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .notice-list li {
+      margin-bottom: 10px;
+    }
+
+    .office-box {
+      margin-top: 18px;
+      padding: 14px;
+      background-color: #fef3c7;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+
+    .site-footer {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      padding: 20px;
+      margin-top: 32px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-header h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="dept-label">Chitkara University, Punjab</p>
+      <h1>School of Software Engineering</h1>
+      <p>Undergraduate programs, systems laboratories, and applied computing research</p>
+    </div>
+  </header>
+
+  <nav class="dept-nav" aria-label="Department sections">
+    <ul>
+      <li><a href="#programs">Academic Programs</a></li>
+      <li><a href="#labs">Computing Labs</a></li>
+      <li><a href="#announcements">Bulletin</a></li>
+      <li><a href="#contact">Department Desk</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout-grid">
+    <main>
+      <section id="programs" class="content-block">
+        <h2>Degree Tracks &amp; Core Curriculum</h2>
+
+        <article class="program-article">
+          <h3>B.E. Computer Science &amp; Engineering (4 Years)</h3>
+          <p>
+            Covers data structures, operating systems, relational databases, computer networks,
+            and full-stack web engineering with mandatory studio labs every semester.
+          </p>
+        </article>
+
+        <article class="program-article">
+          <h3>B.E. Software Engineering &amp; Cloud Systems</h3>
+          <p>
+            Focuses on automated testing, container orchestration, distributed backend APIs,
+            and reliability engineering practiced in team-based capstone sprints.
+          </p>
+        </article>
+      </section>
+
+      <section id="labs" class="content-block">
+        <h2>Department Laboratories</h2>
+
+        <article class="program-article">
+          <h3>Turing Block Web &amp; Systems Lab (Room TB-204)</h3>
+          <p>
+            Equipped with 64 dual-boot Linux and Windows workstations, local Git mirror servers,
+            and dedicated browser profiling stations for client performance testing.
+          </p>
+        </article>
+
+        <article class="program-article">
+          <h3>Embedded &amp; Edge Networking Studio (Room TB-310)</h3>
+          <p>
+            Houses microcontroller kits, packet analyzers, and local subnet testbeds for
+            first-year and second-year hardware-software integration coursework.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <aside id="announcements" class="sidebar-panel">
+      <h2>Department Bulletin</h2>
+      <ul class="notice-list">
+        <li><strong>April 12:</strong> Mid-semester lab project reviews start at 9:30 AM in Turing Block.</li>
+        <li><strong>April 18:</strong> Open-source Linux install fest hosted by the Student ACM Chapter.</li>
+        <li><strong>April 25:</strong> Deadline for summer internship mentorship slot registration.</li>
+      </ul>
+
+      <div id="contact" class="office-box">
+        <strong>Student Coordinator Record</strong><br>
+        Arshpreet Singh (Roll No. 2610990230)<br>
+        B.E. CSE, 1st Year<br>
+        arshpreet0230.becse26@chitkara.edu.in
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>School of Software Engineering, Chitkara University, Rajpura, Punjab</span>
+      <span>Student Representative: Arshpreet Singh | 2610990230</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+PRACTICAL 02 | ARSHPREET SINGH DEVELOPER BIOGRAPHY
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Design a personal developer biography page in HTML5 demonstrating document structure, headings, paragraphs, text formatting, comments, and hyperlinks.
+
+[DELIVERABLES IN FOLDER]
+* p02-developer-bio.html
+
+[IMPLEMENTATION NOTES]
+1. Uses HTML5 document structure (<header class="profile-banner">, <section class="bio-panel">, <footer class="bio-footer">), HTML comments, ordered headings (<h1> through <h3>), and inline formatting tags (<strong>, <em>, <mark>, <del>, <ins>, <sup>, <sub>).
+2. Styles the page with Arshpreet's teal (#0f3d3e), slate (#1e293b), warm sand (#fafaf8), and amber (#d97706) palette inside an 880px .bio-shell container with box-sizing: border-box.
+3. Includes external links with target="_blank" and rel="noopener noreferrer" (GitHub, MDN Web Docs, Chitkara University), a mailto: footer link, and a @media (max-width: 560px) responsive rule.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

@@ -1,0 +1,16 @@
+PRACTICAL 03 | SCHOOL OF SOFTWARE ENGINEERING PORTAL
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Develop a department portal page structured with semantic HTML5 elements including <header>, <nav>, <section>, <article>, <aside>, and <footer>.
+
+[DELIVERABLES IN FOLDER]
+* p03-software-school.html
+
+[IMPLEMENTATION NOTES]
+1. Organizes content into semantic landmarks: <header class="site-header">, <nav class="dept-nav" aria-label="Department sections">, <main> with <section id="programs"> and <section id="labs"> containing <article class="program-article"> cards, <aside id="announcements" class="sidebar-panel">, and <footer class="site-footer">.
+2. Applies a two-column CSS Grid layout (.layout-grid with grid-template-columns: 2fr 1fr and max-width: 1040px) using #0f3d3e teal, #1e293b slate, #fafaf8 sand, and #d97706 amber accents.
+3. Collapses .layout-grid to a single column (1fr) and scales header typography under @media (max-width: 780px), with internal fragment links (#programs, #labs, #announcements, #contact).
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

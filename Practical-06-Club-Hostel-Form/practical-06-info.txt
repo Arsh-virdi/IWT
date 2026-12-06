@@ -1,0 +1,16 @@
+PRACTICAL 06 | CLUB & HOSTEL REGISTRATION FORM
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Design an HTML5 club and hostel registration form using text inputs, password fields, radio buttons, checkboxes, select menus, textareas, and action buttons.
+
+[DELIVERABLES IN FOLDER]
+* p06-club-hostel-form.html
+
+[IMPLEMENTATION NOTES]
+1. Implements form #hostelClubForm inside a 780px .container with text inputs (#studentName, #rollNumber), password input (#campusPin), <select id="hostelBlock"> wing dropdown, radio group (name="roomType"), checkbox group (name="clubs"), <textarea id="extraNotes">, and submit/reset buttons.
+2. Uses explicit <label for="..."> pairings, <fieldset> and <legend> groupings for room occupancy and club selections, and 2-column .field-grid layout that collapses to 1fr below 620px.
+3. Attaches submit and reset event handlers to update #regFeedback (aria-live="polite") and uses focus outlines (#d97706) for keyboard visibility.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

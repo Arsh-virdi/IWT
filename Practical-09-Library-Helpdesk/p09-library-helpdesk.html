@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library &amp; Exam Helpdesk</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #fafaf8;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    .topbar {
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fafaf8;
+      text-decoration: none;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .top-nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .top-nav a:hover {
+      color: #fbbf24;
+    }
+
+    .page-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 26px 18px 42px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      color: #0f3d3e;
+    }
+
+    .lead-copy {
+      margin: 0 0 22px;
+      color: #475569;
+    }
+
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .notice-card {
+      background-color: #ffffff;
+      border: 1px solid #d8dee4;
+      border-top: 4px solid #0f3d3e;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .notice-card.urgent {
+      border-top-color: #d97706;
+    }
+
+    .notice-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #e6f0f0;
+      color: #0f3d3e;
+      margin-bottom: 8px;
+    }
+
+    .notice-card.urgent .notice-tag {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .notice-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: #1e293b;
+    }
+
+    .notice-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .help-form-box {
+      background-color: #ffffff;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+      padding: 22px 24px;
+    }
+
+    .help-form-box h2 {
+      margin: 0 0 14px;
+      color: #0f3d3e;
+      font-size: 1.3rem;
+    }
+
+    .query-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .q-field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #0f3d3e;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #d97706;
+      border-color: #0f3d3e;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background-color: #0f3d3e;
+      color: #ffffff;
+      border: 2px solid #0f3d3e;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: #0a2b2c;
+      border-color: #0a2b2c;
+    }
+
+    .btn-secondary {
+      background-color: #fef3c7;
+      color: #1e293b;
+      border: 2px solid #d97706;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background-color: #fde68a;
+    }
+
+    .live-status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: #e6f4f1;
+      border-left: 4px solid #0f3d3e;
+      color: #0f3d3e;
+      font-weight: 600;
+      min-height: 20px;
+      display: none;
+    }
+
+    .live-status.active {
+      display: block;
+    }
+
+    @media (max-width: 780px) {
+      .notice-grid,
+      .query-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-title" href="#notices">Chitkara Central Desk</a>
+      <nav class="top-nav" aria-label="Helpdesk navigation">
+        <a href="#notices">Notices</a>
+        <a href="#query-desk">Submit Query</a>
+        <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">Student Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <h1>Library &amp; Exam Helpdesk</h1>
+    <p class="lead-copy">
+      Active desk updates for Central Library borrowing hours, hall ticket verification, and student support requests.
+    </p>
+
+    <section id="notices" class="notice-grid" aria-label="Campus notices">
+      <article class="notice-card urgent">
+        <span class="notice-tag">Exam Cell</span>
+        <h2>End-Term Admit Card Window</h2>
+        <p>
+          Admit card verification closes Friday at 4:00 PM in Babbage Block Room 102. Carry your physical ID card.
+        </p>
+      </article>
+
+      <article class="notice-card">
+        <span class="notice-tag">Central Library</span>
+        <h2>Extended Reading Hall Hours</h2>
+        <p>
+          Second-floor reading bays remain open until 11:00 PM on weekdays throughout the exam month.
+        </p>
+      </article>
+
+      <article class="notice-card">
+        <span class="notice-tag">Book Bank</span>
+        <h2>14-Day Reference Return Rule</h2>
+        <p>
+          Overdue reference titles must be renewed online or cleared at Counter 2 before semester clearance.
+        </p>
+      </article>
+    </section>
+
+    <section id="query-desk" class="help-form-box">
+      <h2>Quick Helpdesk Query</h2>
+      <form id="helpdeskForm">
+        <div class="query-grid">
+          <div class="q-field">
+            <label for="qName">Student Name</label>
+            <input type="text" id="qName" name="qName" value="Arshpreet Singh" required>
+          </div>
+
+          <div class="q-field">
+            <label for="qRoll">Roll Number</label>
+            <input type="text" id="qRoll" name="qRoll" value="2610990230" required>
+          </div>
+        </div>
+
+        <div class="q-field">
+          <label for="qDesk">Desk Category</label>
+          <select id="qDesk" name="qDesk" required>
+            <option value="Library Renewal">Library Book Renewal / Fine Waiver</option>
+            <option value="Admit Card">Exam Admit Card Correction</option>
+            <option value="Lab Clearance">Lab &amp; Equipment Clearance</option>
+          </select>
+        </div>
+
+        <div class="q-field">
+          <label for="qDetails">Request Summary</label>
+          <textarea id="qDetails" name="qDetails" rows="3" placeholder="Enter book accession number or exam paper code..." required></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Send Helpdesk Ticket</button>
+          <button type="button" id="clearTicketBtn" class="btn-secondary">Clear Message</button>
+        </div>
+
+        <div id="ticketStatus" class="live-status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const helpdeskForm = document.getElementById("helpdeskForm");
+    const ticketStatus = document.getElementById("ticketStatus");
+    const clearTicketBtn = document.getElementById("clearTicketBtn");
+
+    helpdeskForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const student = document.getElementById("qName").value.trim();
+      const roll = document.getElementById("qRoll").value.trim();
+      const desk = document.getElementById("qDesk").value;
+      const ticketId = "CU-" + Math.floor(1000 + Math.random() * 9000);
+      ticketStatus.textContent = "Ticket " + ticketId + " logged for " + student + " (" + roll + ") under " + desk + ". Desk reply goes to arshpreet0230.becse26@chitkara.edu.in.";
+      ticketStatus.classList.add("active");
+    });
+
+    clearTicketBtn.addEventListener("click", function () {
+      helpdeskForm.reset();
+      ticketStatus.textContent = "";
+      ticketStatus.classList.remove("active");
+    });
+  </script>
+</body>
+</html>

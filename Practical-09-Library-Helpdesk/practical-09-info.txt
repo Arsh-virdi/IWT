@@ -1,0 +1,16 @@
+PRACTICAL 09 | CAMPUS LIBRARY & EXAM HELPDESK
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Build a campus library and exam helpdesk interface featuring organized navigation, structured cards, interactive forms, and status feedback.
+
+[DELIVERABLES IN FOLDER]
+* p09-library-helpdesk.html
+
+[IMPLEMENTATION NOTES]
+1. Builds a sticky-style .topbar header with brand anchor and <nav class="top-nav" aria-label="Helpdesk navigation"> linking to #notices, #query-desk, and mailto:arshpreet0230.becse26@chitkara.edu.in.
+2. Organizes three campus notices (Exam Cell, Central Library, Book Bank) in a 3-column .notice-grid using .notice-card and .notice-card.urgent (#d97706 top border and #fef3c7 tag).
+3. Implements #helpdeskForm (#qName, #qRoll, #qDesk select, #qDetails textarea) with submit and #clearTicketBtn handlers that generate a CU-XXXX ticket reference inside #ticketStatus (aria-live="polite"), collapsing grids below 780px.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

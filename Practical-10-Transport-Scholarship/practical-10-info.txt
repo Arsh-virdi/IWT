@@ -1,0 +1,17 @@
+PRACTICAL 10 | ACCESSIBLE TRANSPORT & SCHOLARSHIP PORTAL
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Enhance a campus portal for accessibility with semantic landmarks, explicit form labels, image alt text, keyboard navigation, and ARIA feedback.
+
+[DELIVERABLES IN FOLDER]
+* p10-transport-scholarship.html
+* assets/campus.jpg
+
+[IMPLEMENTATION NOTES]
+1. Adds a keyboard-accessible .skip-link pointing to #main-content (tabindex="-1"), high-contrast :focus-visible outlines (3px solid #d97706), and section landmarks with aria-labelledby (#app-heading, #faq-heading).
+2. Pairs explicit <label for="..."> elements with aria-describedby hints (#rollHelp, #emailHelp, #routeHelp) across #welfareForm, groups radio and checkbox choices inside <fieldset>/<legend>, and announces submissions in #portalStatus (aria-live="polite").
+3. Embeds local assets/campus.jpg (640x400) with descriptive alt text and uses native <details>/<summary> FAQ disclosures with responsive single-column stacking below 740px.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

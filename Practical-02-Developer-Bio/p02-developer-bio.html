@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arshpreet Singh | Developer Bio</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: #fafaf8;
+      color: #1e293b;
+      line-height: 1.65;
+    }
+
+    .bio-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .profile-banner {
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      padding: 32px 28px;
+      border-radius: 10px;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .profile-kicker {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .profile-meta {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #e2e8f0;
+    }
+
+    .bio-panel {
+      background-color: #ffffff;
+      border: 1px solid #d8dee4;
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-top: 22px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: #0f3d3e;
+      border-bottom: 2px solid #e6ecec;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1.08rem;
+      color: #1e293b;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    mark {
+      background-color: #fef3c7;
+      color: #1e293b;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    del {
+      color: #64748b;
+    }
+
+    ins {
+      color: #0f3d3e;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: #d97706;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .ext-link {
+      display: inline-block;
+      padding: 9px 16px;
+      background-color: #0f3d3e;
+      color: #fafaf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border-radius: 6px;
+      border: 2px solid #0f3d3e;
+    }
+
+    .ext-link:hover {
+      background-color: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .bio-footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid #d8dee4;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    @media (max-width: 560px) {
+      .profile-banner {
+        padding: 22px 18px;
+      }
+
+      .bio-panel {
+        padding: 18px 16px;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main container holding the student developer profile -->
+  <div class="bio-shell">
+    <header class="profile-banner">
+      <span class="profile-kicker">B.E. Computer Science &amp; Engineering</span>
+      <h1>Arshpreet Singh</h1>
+      <p class="profile-meta">
+        Roll No. <strong>2610990230</strong> | 1<sup>st</sup> Year, Chitkara University, Punjab |
+        arshpreet0230.becse26@chitkara.edu.in
+      </p>
+    </header>
+
+    <!-- Background summary and current technical interests -->
+    <section class="bio-panel">
+      <h2>About Me</h2>
+      <p>
+        I am a first-year engineering undergraduate at <strong>Chitkara University, Punjab</strong>,
+        focused on building reliable command-line utilities and clean web interfaces. During my
+        2<sup>nd</sup> semester coursework, I moved from writing basic console scripts in
+        <del>Turbo C++</del> <ins>ISO C11 and modern web standards</ins> to structured project builds.
+      </p>
+      <p>
+        Right now, my primary focus is <mark>web standards, accessible markup, and algorithm design</mark>.
+        In problem-solving labs, I track time complexity carefully so simple loops do not degrade from
+        <em>O(n log n)</em> to <em>O(n<sup>2</sup>)</em> on larger inputs.
+      </p>
+
+      <h3>Hardware &amp; Lab Notes</h3>
+      <p>
+        In our campus electronics workshop, our group logged ambient CO<sub>2</sub> and H<sub>2</sub>O
+        humidity sensor readings over serial ports and formatted the CSV output into static browser reports.
+        Reading specifications directly from official docs remains my fastest way to fix layout bugs.
+      </p>
+    </section>
+
+    <!-- Current build milestones and planned revisions -->
+    <section class="bio-panel">
+      <h2>Current Stack &amp; Revisions</h2>
+      <h3>Core Tools</h3>
+      <p>
+        <strong>Languages:</strong> C, Python, HTML5, CSS3, and introductory JavaScript.<br>
+        <strong>Workflow:</strong> Git version control, VS Code, and Chromium DevTools inspection.
+      </p>
+
+      <h3>Project Focus Shift</h3>
+      <p>
+        Earlier focus: <del>Desktop-only console utilities and static single-file notes</del><br>
+        Current approach: <ins>Mobile-first campus web apps tested across phone and desktop viewports</ins>
+      </p>
+
+      <h3>Reference &amp; Campus Links</h3>
+      <div class="link-row">
+        <a class="ext-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="ext-link" href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>
+        <a class="ext-link" href="https://www.chitkara.edu.in/" target="_blank" rel="noopener noreferrer">Chitkara University</a>
+      </div>
+    </section>
+
+    <!-- Footer with direct student contact details -->
+    <footer class="bio-footer">
+      <p>
+        Compiled by Arshpreet Singh (Roll No. 2610990230) |
+        Contact: <a href="mailto:arshpreet0230.becse26@chitkara.edu.in">arshpreet0230.becse26@chitkara.edu.in</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

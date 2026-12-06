@@ -1,0 +1,17 @@
+PRACTICAL 08 | FULL-STACK WEB FOUNDATIONS & SEO
+Author: Arshpreet Singh | Roll No.: 2610990230 | Course: 26CSE0106
+
+[AIM]
+Construct a course overview webpage with SEO metadata, custom favicon, descriptive page title, semantic landmarks, and logical heading order.
+
+[DELIVERABLES IN FOLDER]
+* p08-web-foundations.html
+* assets/favicon.ico
+
+[IMPLEMENTATION NOTES]
+1. Configures document <head> metadata: descriptive <title>, meta description, keywords, author ("Arshpreet Singh"), Open Graph tags (og:title, og:description, og:type, og:url, og:image pointing to assets/campus.jpg), and <link rel="icon" href="assets/favicon.ico" type="image/x-icon">.
+2. Maintains strict landmark and heading order across <header class="course-hero"> (<h1>), <main class="wrap"> (<section class="section-box"> with <h2> and <h3> module tiles inside .module-grid), and <footer class="site-footer">.
+3. Presents maintainer details in a <table class="meta-table"> with <th scope="row"> headers and stacks the 3-column .module-grid to 1fr below 760px.
+
+[STATUS]
+Tested locally via Python HTTP server and Chromium render capture.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitkara Computing Society Digest</title>
+  <link rel="stylesheet" href="p11-digest.css">
+  <style>
+    /* Internal stylesheet rules for side-column cards and issue callouts */
+    .sidebar-box {
+      background-color: hsl(180, 22%, 95%);
+      border: 2px solid #0f3d3e;
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .sidebar-box h2 {
+      margin: 0 0 0.6em;
+      font-size: 1.2rem;
+      color: rgb(15, 61, 62);
+    }
+
+    .event-list {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+
+    .event-list li {
+      margin-bottom: 0.55em;
+    }
+
+    .palette-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="digest-shell">
+    <header class="digest-header">
+      <p style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #fbbf24; margin-bottom: 6px;">
+        Issue 04 | Spring Semester Edition
+      </p>
+      <h1>Chitkara Computing Society Digest</h1>
+      <p>Monthly engineering notes, student builds, and campus coding circle updates</p>
+    </header>
+
+    <div class="article-grid">
+      <main>
+        <article class="digest-entry">
+          <h2>Building Faster Campus Tools in First-Year Projects</h2>
+          <p class="byline">By Arshpreet Singh (Roll No. 2610990230, B.E. CSE 1st Year)</p>
+          <p>
+            Over the past month, first-year teams in Turing Block trimmed heavy third-party packages
+            from student utility portals and benchmarked lightweight local builds. Cold-start load
+            times dropped under 80 milliseconds on campus Wi-Fi.
+          </p>
+          <p class="unit-note">
+            <strong>Release Note:</strong> Lightweight static pages cached on local lab servers kept
+            timetable and bus-lookup tools responsive even during peak morning registration hours.
+          </p>
+        </article>
+
+        <article class="digest-entry">
+          <h2>Active Spring Tracks Across Student Portals</h2>
+          <p class="byline">Computing Society Working Group | Punjab Campus</p>
+          <p>
+            Three student-led build tracks are welcoming first-year contributors this month, covering
+            campus utilities, hardware telemetry, and peer code-review clinics.
+          </p>
+          <div class="palette-chip-row">
+            <span class="chip" style="background-color: #0f3d3e; color: #ffffff;">Systems Track</span>
+            <span class="chip" style="background-color: rgb(30, 41, 59); color: #ffffff;">Web Utilities</span>
+            <span class="chip" style="background-color: hsl(32, 95%, 44%); color: #ffffff;">Embedded IoT</span>
+          </div>
+        </article>
+      </main>
+
+      <aside class="sidebar-box">
+        <h2>Upcoming Meetups</h2>
+        <ul class="event-list">
+          <li><strong>Wednesday 4:00 PM:</strong> Git Rebase Clinic in Lab TB-204.</li>
+          <li><strong>Friday 5:15 PM:</strong> Campus Web Portal Design Jam.</li>
+          <li><strong>Saturday 10:30 AM:</strong> C11 Memory Debugging Session.</li>
+        </ul>
+        <p style="margin: 14px 0 0; padding: 10px 12px; background-color: #ffffff; border-left: 4px solid #d97706; font-size: 0.9rem; color: #1e293b;">
+          Submit articles to <strong>arshpreet0230.becse26@chitkara.edu.in</strong> before the 20th of each month.
+        </p>
+      </aside>
+    </div>
+
+    <footer class="digest-footer">
+      Chitkara Computing Society | Edited by Arshpreet Singh (2610990230)
+    </footer>
+  </div>
+</body>
+</html>
